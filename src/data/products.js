@@ -196,33 +196,7 @@ export const products = [
     offer: false,
     active: true,
   },
-  {
-    id: "royal-jelly-vaseline",
-    sku: "SAN-ROYAL-JELLY-VASELINE-200",
-    name: "Royal Jelly Aloe Vaseline BioTaTum",
-    slug: "royal-jelly-vaseline",
-    category: "cuidados-tatuaje",
-    categoryLabel: "Cuidados tatuaje",
-    brand: "biotatum",
-    price: 11.90,
-    currency: "EUR",
-    unit: "500ml",
-    image: "images/productos/royal-jelly-vaseline.png",
-    alt: "Vaselina profesional para tatuadores con aloe vera",
-    shortDescription:
-      "Vaselina profesional especialmente formulada para su uso durante el proceso del tatuaje.",
-    description:
-      "Enriquecida con manteca de karité (Butyrospermum Parkii Butter), zumo de hojas de aloe vera (Aloe Barbadensis Leaf Juice) y vitaminas E y A, hidrata, calma y protege la piel frente a la sequedad. No elimina el diseño transferido y ofrece una aplicación suave y cómoda. Su aroma neutro hace que el trabajo sea más agradable tanto para el artista como para el cliente.",
-    gallery: [
-      "images/productos/royal-jelly-vaseline.png",
-      "images/productos/biotatum-royal-jelly-aloe-vaseline-.jpg",
-      "images/productos/biotatum-royal-jelly-aloe-vaseline- (1).jpg",
-    ],
-    tags: ["aftercare", "BioTaTum", "vaselina", "piel"],
-    featured: false,
-    offer: false,
-    active: true,
-  },
+
   {
     id: "royal-jelly-vaseline-cannabis",
     sku: "SAN-ROYAL-JELLY-VASELINE-CANNABIS-200",
@@ -4634,7 +4608,7 @@ export const products = [
   {
     id: "camiseta-sanitattoo-blanca",
     sku: "SAN-MERCH-CAMISETA-BLANCA",
-    name: "Camiseta blanca SANITATTOOSUPPLY",
+    name: "Camiseta 'Snake White' SANITATTOOSUPPLY",
     slug: "camiseta-sanitattoo-blanca",
     category: "merchandising",
     categoryLabel: "merchandising",
@@ -4673,7 +4647,7 @@ export const products = [
   {
     id: "camiseta-sanitattoo-negra",
     sku: "SAN-MERCH-CAMISETA-NEGRA",
-    name: "Camiseta negra SANITATTOOSUPPLY",
+    name: "Camiseta 'Snake Black' SANITATTOOSUPPLY",
     slug: "camiseta-sanitattoo-negra",
     category: "merchandising",
     categoryLabel: "merchandising",
@@ -4712,7 +4686,7 @@ export const products = [
   {
     id: "camiseta-sanitattoo-nueva-blanca",
     sku: "SAN-MERCH-CAMISETA-NUEVA-BLANCA",
-    name: "Camiseta SANITATTOOSUPPLY 2026",
+    name: "Camiseta 'Signature White' SANITATTOOSUPPLY",
     slug: "camiseta-sanitattoo-nueva-blanca",
     category: "merchandising",
     categoryLabel: "merchandising",
@@ -4752,7 +4726,7 @@ export const products = [
   {
     id: "camiseta-sanitattoo-nueva-negra",
     sku: "SAN-MERCH-CAMISETA-NUEVA-NEGRA",
-    name: "Camiseta SANITATTOOSUPPLY 2026",
+    name: "Camiseta 'Signature Black' SANITATTOOSUPPLY",
     slug: "camiseta-sanitattoo-nueva-negra",
     category: "merchandising",
     categoryLabel: "merchandising",
