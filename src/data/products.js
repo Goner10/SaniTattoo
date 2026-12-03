@@ -2305,6 +2305,7 @@ export const products = [
     description:
       "Vasos desechables de color negro, útiles para diluir tinta o organizar pigmentos en sesión. Presentación en caja de 50 unidades.",
     tags: ["consumibles", "vasos", "plástico", "negro", "pigmento"],
+    badge: "Agotado",
     featured: false,
     offer: false,
     active: true,
