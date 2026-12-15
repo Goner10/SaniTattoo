@@ -35,6 +35,11 @@ export const categories = [
     name:"Tintas artísticas, pigmento y dibujo",
     description:"Tintas artísticas, pigmento y dibujo para tatuaje.",
   },
+  {
+    id:"mobiliario",
+    name:"Mobiliario",
+    description:"Mobiliario para tatuaje.",
+  }
 ];
 
 export function getCategoryById(id) {

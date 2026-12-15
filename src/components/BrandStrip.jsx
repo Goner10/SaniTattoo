@@ -8,9 +8,6 @@ const BRAND_LOGO_SIZE_CLASS = {
   "aloe-tattoo":
     "max-h-10 max-w-[8.5rem] sm:max-h-12 sm:max-w-[10rem] md:max-h-[3.25rem] md:max-w-[10.5rem] lg:max-h-14 lg:max-w-[10rem]",
 
-  effigerm:
-    "max-h-18 max-w-[9rem] sm:max-h-12 sm:max-w-[10.5rem] md:max-h-[5.25rem] md:max-w-[11rem] lg:max-h-[4.25rem] lg:max-w-[13.5rem] xl:max-h-[6.5rem] xl:max-w-[14rem]",
-
   biotatum:
     "max-h-14 max-w-[10rem] sm:max-h-11 sm:max-w-[13rem] md:max-h-20 md:max-w-[13rem] lg:max-h-[3.85rem] lg:max-w-[15.5rem] xl:max-h-[5.5rem] xl:max-w-[16.25rem]",
 
@@ -41,18 +38,16 @@ const BRAND_LOGO_SIZE_CLASS = {
   hype:
     "max-h-23 max-w-[8rem] sm:max-h-15 sm:max-w-[9.5rem] md:max-h-[9.5rem] md:max-w-[10rem] lg:max-h-[7.15rem] lg:max-w-[14rem] xl:max-h-[9rem] xl:max-w-[18.5rem]",
   spirit:
-   "max-h-11 max-w-[2rem] sm:max-h-15 sm:max-w-[5.5rem] md:max-h-[5.5rem] md:max-w-[6rem] lg:max-h-[4.15rem] lg:max-w-[10rem] xl:max-h-[6rem] xl:max-w-[14.5rem]",
-   "blue-ice":
-    "max-h-19 max-w-[5rem] sm:max-h-13 sm:max-w-[6.5rem] md:max-h-[6.5rem] md:max-w-[7rem] lg:max-h-[5.15rem] lg:max-w-[12rem] xl:max-h-[7rem] xl:max-w-[15.5rem]",
+    "max-h-11 max-w-[2rem] sm:max-h-15 sm:max-w-[5.5rem] md:max-h-[5.5rem] md:max-w-[6rem] lg:max-h-[2.65rem] lg:max-w-[7rem] xl:max-h-[3.35rem] xl:max-w-[8.75rem]",
+  "blue-ice":
+    "max-h-19 max-w-[5rem] sm:max-h-13 sm:max-w-[6.5rem] md:max-h-[6.5rem] md:max-w-[7rem] lg:max-h-[4.15rem] lg:max-w-[8.5rem] xl:max-h-[4.65rem] xl:max-w-[9.5rem]",
+    "derm-x":
+    "max-h-21 max-w-[7rem] sm:max-h-15 sm:max-w-[8.5rem] md:max-h-[8.5rem] md:max-w-[9rem] lg:max-h-[7.15rem] lg:max-w-[14rem] xl:max-h-[9rem] xl:max-w-[18.5rem]",
 };
 
 /** Logos destacado home — rutas en public/images/brands (sin tocar brands.js). */
 const BRAND_LOGOS = [
-  {
-    id: "effigerm",
-    alt: "Effigerm",
-    src: "images/brands/effigerm-destacado.png",
-  },
+ 
   {
     id: "aloe-tattoo",
     alt: "Aloe Tattoo",
@@ -127,6 +122,11 @@ const BRAND_LOGOS = [
     id:"blue-ice",
     alt: "Blue Ice",
     src: "images/brands/logo-blue-ice2.png",
+  },
+  {
+  id:"derm-x",
+  alt: "Derm-X",
+  src: "images/brands/derm-x.png",
   }
   
 ];

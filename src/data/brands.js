@@ -94,11 +94,11 @@ export const brands = [
     description: "Impresión de stencils para tatuajes.",
   },
   {
-    id: "effigerm",
-    name: "Effigerm",
-    logo: "images/brands/effigerm-destacado.png",
-    banner: "images/brands/effigerm-definitivo3.jpeg",
-    description: "Limpieza y descontaminación para prevención de infecciones.",
+    id: "derm-x",
+    name: "Derm-X",
+    logo: "images/brands/derm-x.png",
+    banner: "",
+    description: "Cuidados del tatuaje de la marca Derm-X.",
   },
   {
     id:"yummy",
