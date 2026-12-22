@@ -23,6 +23,7 @@
  *   description: string | string[]
  *   tags: string[]
  *   featured: boolean
+ *   isNew?: boolean
  *   offer: boolean
  *   active: boolean
  *   variants?: ProductVariant[]
@@ -1533,6 +1534,8 @@ export const products = [
     tags: ["blue-ice", "cream", "tattoo", "cream"],
     featured: false,
     offer: false,
+    badge:"Nuevo",
+    isNew: true,
     active: true,
     variants: [
       { label: "120 ml", price: 9.99, sku: "SAN-BLUE-ICE-CREAM-100ML" },
@@ -1558,6 +1561,8 @@ export const products = [
     tags: ["blue-ice", "cream", "tattoo", "cream"],
     featured: false,
     offer: false,
+    isNew: true,
+    badge:"Nuevo",
     active: true,
     variants: [
       { label: "120 ml", price: 14.96, sku: "SAN-BLUE-ICE-CBD-100ML" },
@@ -1584,7 +1589,8 @@ export const products = [
     featured: false,
     offer: false,
     active: true,
-    
+    isNew: true,
+    badge:"Nuevo",
   },
   {
     id: "guantes-nitrilo-100",
@@ -2166,6 +2172,8 @@ export const products = [
     featured:false,
     offer:false,
     active:true,
+    isNew:true,
+    badge:"Nuevo",
   },
   {
     id: "aguja-rl-1rl",

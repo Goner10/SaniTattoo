@@ -294,9 +294,9 @@ export default function ProductModal({ product, onClose }) {
                 ) : null}
                 {product.tags?.length ? (
                   <div className="flex flex-wrap gap-2">
-                    {product.tags.map((tag) => (
+                    {product.tags.map((tag, index) => (
                       <span
-                        key={tag}
+                        key={`${tag}-${index}`}
                         className="rounded-full border border-brand-border bg-brand-bg px-2.5 py-0.5 text-xs text-brand-muted"
                       >
                         {tag}

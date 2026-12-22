@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
+import { ShoppingBag } from "lucide-react";
 import PriceTag from "./PriceTag.jsx";
 import { useCampaignState } from "../context/campaignState.js";
+import { useOrder } from "../context/orderState.js";
 import { getProductPriceQuote, resolveCampaign } from "../utils/campaignPricing.js";
 import { catalogCtaPrimary } from "../utils/catalogCta.js";
 import { publicAssetUrl } from "../utils/publicAsset.js";
@@ -10,18 +12,37 @@ import { publicAssetUrl } from "../utils/publicAsset.js";
  *   product: import("../data/products.js").products[number]
  *   onOpenDetail?: (p: import("../data/products.js").products[number]) => void
  *   cardMotion?: "default" | "carousel"
+ *   primaryAction?: "detail" | "add-to-order"
  * }} props
  */
-export default function ProductCard({ product, onOpenDetail, cardMotion = "default" }) {
+export default function ProductCard({
+  product,
+  onOpenDetail,
+  cardMotion = "default",
+  primaryAction = "detail",
+}) {
   const { activeCampaigns } = useCampaignState();
+  const { addProduct } = useOrder();
   const quote = getProductPriceQuote(
     product,
     resolveCampaign(product, activeCampaigns),
   );
   const isCarousel = cardMotion === "carousel";
+  const addsToOrder = primaryAction === "add-to-order";
+  const hasVariants = Boolean(product.variants?.length);
+  const unavailable = !product.active;
 
   function openDetail() {
     onOpenDetail?.(product);
+  }
+
+  function runPrimaryAction(event) {
+    event.stopPropagation();
+    if (!addsToOrder || hasVariants) {
+      openDetail();
+      return;
+    }
+    addProduct(product);
   }
 
   const body = (
@@ -92,11 +113,23 @@ export default function ProductCard({ product, onOpenDetail, cardMotion = "defau
       <div className="mt-auto border-t border-brand-border px-4 pt-3 pb-4">
         <button
           type="button"
-          onClick={openDetail}
-          className={`${catalogCtaPrimary} w-full justify-center`}
-          aria-label={`Ver detalle de ${product.name}`}
+          onClick={runPrimaryAction}
+          disabled={addsToOrder && unavailable}
+          className={`${catalogCtaPrimary} w-full justify-center disabled:cursor-not-allowed disabled:border-brand-border disabled:bg-brand-bg disabled:text-brand-muted disabled:shadow-none`}
+          aria-label={
+            addsToOrder
+              ? unavailable
+                ? `${product.name} no disponible`
+                : `${hasVariants ? "Elegir opción y añadir" : "Añadir"} ${product.name} al pedido`
+              : `Ver detalle de ${product.name}`
+          }
         >
-          Ver detalle
+          {addsToOrder ? <ShoppingBag className="size-4" aria-hidden /> : null}
+          {addsToOrder
+            ? unavailable
+              ? "No disponible"
+              : "Añadir al pedido"
+            : "Ver detalle"}
         </button>
       </div>
     </motion.article>

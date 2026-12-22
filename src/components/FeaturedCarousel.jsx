@@ -27,9 +27,16 @@ const CARD_SLOT_CLASS =
  * @param {{
  *   products: import("../data/products.js").products
  *   onOpenDetail?: (p: import("../data/products.js").products[number]) => void
+ *   ariaLabel?: string
+ *   cardAction?: "detail" | "add-to-order"
  * }} props
  */
-export default function FeaturedCarousel({ products, onOpenDetail }) {
+export default function FeaturedCarousel({
+  products,
+  onOpenDetail,
+  ariaLabel = "Productos destacados",
+  cardAction = "detail",
+}) {
   const reduceMotion = useReducedMotion();
   const scrollerRef = useRef(null);
   const innerRef = useRef(null);
@@ -77,7 +84,10 @@ export default function FeaturedCarousel({ products, onOpenDetail }) {
     loopCopiesRef.current = MIN_LOOP_COPIES;
     virtualXRef.current = 0;
     useTransformRef.current = false;
-    setLoopCopies(MIN_LOOP_COPIES);
+    const resetFrame = requestAnimationFrame(() => {
+      setLoopCopies(MIN_LOOP_COPIES);
+    });
+    return () => cancelAnimationFrame(resetFrame);
   }, [productIdsKey]);
 
   const clearResumeTimer = useCallback(() => {
@@ -574,7 +584,7 @@ export default function FeaturedCarousel({ products, onOpenDetail }) {
         className="featured-marquee-scroll featured-scroller -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-4 pb-2 select-none sm:-mx-6 sm:px-6"
         role="region"
         aria-roledescription="carrusel"
-        aria-label="Productos destacados"
+        aria-label={ariaLabel}
         tabIndex={0}
         ref={scrollerRef}
         onPointerDown={onPointerDown}
@@ -591,6 +601,7 @@ export default function FeaturedCarousel({ products, onOpenDetail }) {
               product={product}
               cardMotion="carousel"
               onOpenDetail={onOpenDetail}
+              primaryAction={cardAction}
             />
           </div>
         ))}
@@ -603,7 +614,7 @@ export default function FeaturedCarousel({ products, onOpenDetail }) {
       className="featured-marquee-root relative -mx-4 w-full min-w-0 max-w-[100vw] overflow-x-hidden sm:-mx-6"
       role="region"
       aria-roledescription="carrusel"
-      aria-label="Productos destacados. Puedes arrastrar o deslizar. El movimiento se pausa al interactuar o al pasar el cursor."
+      aria-label={`${ariaLabel}. Puedes arrastrar o deslizar. El movimiento se pausa al interactuar o al pasar el cursor.`}
     >
       <div
         className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-brand-bg to-transparent sm:w-14"
@@ -655,6 +666,7 @@ export default function FeaturedCarousel({ products, onOpenDetail }) {
                 product={product}
                 cardMotion="carousel"
                 onOpenDetail={onOpenDetail}
+                primaryAction={cardAction}
               />
             </div>
           ))}

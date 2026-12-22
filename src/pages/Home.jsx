@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import BrandStrip from "../components/BrandStrip.jsx";
 import HeroCarousel from "../components/HeroCarousel.jsx";
-import FeaturedCarousel from "../components/FeaturedCarousel.jsx";
+import HomeProductCarouselSection from "../components/HomeProductCarouselSection.jsx";
 import ProductGrid from "../components/ProductGrid.jsx";
 import ProductModal from "../components/ProductModal.jsx";
 import SectionHeader from "../components/SectionHeader.jsx";
@@ -42,6 +42,7 @@ export default function Home() {
   const { activeCampaigns } = useCampaignState();
   const { openPanel } = useOrder();
   const active = getActiveProducts();
+  const newProducts = active.filter((p) => p.isNew === true);
   const featured = active.filter((p) => p.featured);
   const featuredCampaign = resolveSharedCampaign(featured, activeCampaigns);
   const merchandisingPreview = active
@@ -53,32 +54,31 @@ export default function Home() {
     <>
       <HeroCarousel />
 
+      <HomeProductCarouselSection
+        key={`new-${newProducts.map((p) => p.id).join("|")}`}
+        products={newProducts}
+        onOpenDetail={setSelectedProduct}
+        eyebrow="Recién llegados"
+        title="Productos nuevos"
+        subtitle="Descubre las últimas incorporaciones al catálogo profesional de SanitattooSupply."
+        ctaLabel="Ver catálogo completo"
+        ariaLabel="Productos nuevos"
+      />
 
-      <section
-        className="overflow-x-hidden border-b border-brand-border bg-brand-white"
-      >
-        <div className="mx-auto max-w-6xl min-w-0 px-4 py-12 sm:px-6 sm:py-16">
-          <SectionHeader
-            eyebrow={featuredCampaign?.copy.featuredEyebrow ?? "Favoritos del estudio"}
-            accent
-            title={featuredCampaign?.copy.featuredTitle ?? "Productos destacados"}
-            subtitle={
-              featuredCampaign?.copy.featuredSubtitle ??
-              "Selección de productos diseñados para acompañar cada sesión con precisión, comodidad y confianza."
-            }
-            ctaLabel={featuredCampaign?.copy.featuredCtaLabel ?? "Ver catálogo completo"}
-            ctaTo={featuredCampaign?.copy.featuredCtaTo ?? "/catalogo"}
-            ctaTone="accent"
-          />
-          <div className="rounded-2xl border border-brand-border/80 bg-gradient-to-b from-brand-bg/60 to-brand-white p-2 shadow-[0_10px_40px_rgba(5,5,5,0.05)] sm:p-3">
-            <FeaturedCarousel
-              key={featured.map((p) => p.id).join("|")}
-              products={featured}
-              onOpenDetail={setSelectedProduct}
-            />
-          </div>
-        </div>
-      </section>
+      <HomeProductCarouselSection
+        key={`featured-${featured.map((p) => p.id).join("|")}`}
+        products={featured}
+        onOpenDetail={setSelectedProduct}
+        eyebrow={featuredCampaign?.copy.featuredEyebrow ?? "Favoritos del estudio"}
+        title={featuredCampaign?.copy.featuredTitle ?? "Productos destacados"}
+        subtitle={
+          featuredCampaign?.copy.featuredSubtitle ??
+          "Selección de productos diseñados para acompañar cada sesión con precisión, comodidad y confianza."
+        }
+        ctaLabel={featuredCampaign?.copy.featuredCtaLabel ?? "Ver catálogo completo"}
+        ctaTo={featuredCampaign?.copy.featuredCtaTo ?? "/catalogo"}
+        ariaLabel="Productos destacados"
+      />
 
       <BrandStrip />
 
