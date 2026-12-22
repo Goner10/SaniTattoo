@@ -20,7 +20,6 @@
  *   image: string
  *   imageSquare?: string
  *   alt: string
- *   shortDescription: string
  *   description: string | string[]
  *   tags: string[]
  *   featured: boolean
@@ -49,8 +48,6 @@ export const products = [
     unit: "220ml",
     image: "images/productos/green-soap-cleansing-foam.png",
     alt: "Bote de espuma limpiadora Green Soap Cleansing Foam",
-    shortDescription:
-      "Solución jabonosa de alta calidad de aloetattoo.",
     description:[
       "Green Soap de Aloe Tattoo es una solución jabonosa de alta calidad sin sulfatos ni PEG. Muy suave para con la piel y con gran poder de limpieza de las tintas, para utilizar directamente, sin diluir, durante el proceso del tatuaje.",
       "Su contenido en alantoína y jugo puro de aloe vera (procedente de cultivo ecológico), le confieren un alto efecto calmante y astringente (reduce el sangrado durante el tatuaje).",
@@ -74,8 +71,6 @@ export const products = [
     unit: "125 unidades",
     image: "images/productos/ghost.png",
     alt: "Paquete de servilletas absorbentes Ghost Tattoo para estudio",
-    shortDescription:
-      "Servilletas super absorbentes con sistema de envasado y corte.",
       description: [
         "Nuevas servilletas para tatuajes GHOST, diseñadas para ofrecer la máxima higiene y comodidad durante el proceso de tatuaje.",
         "Las servilletas GHOST vienen en un envase protector especialmente desarrollado para evitar la contaminación cruzada, garantizando un entorno de trabajo más seguro tanto para el artista como para el cliente.",
@@ -105,8 +100,6 @@ export const products = [
     unit: "400ml",
     image: "images/productos/ghost-desinfectante.png",
     alt: "Desinfectante Ghost Tattoo para estudio",
-    shortDescription:
-      "Desinfectante Ghost Tattoo para estudio.",
     description:[
       "¡Desinfectante Ghost os presenta el único aerosol que combina desinfección y limpieza en un único producto, capaz de eliminar residuos de tinta y calca!",
       "Ghost desinfectante te ofrece una limpieza y desinfección profunda y efectiva tanto en superficies como en utensilios.",
@@ -130,8 +123,6 @@ export const products = [
     unit: "100ml",
     image: "images/productos/stencil-premium-aloe-tattoo.png",
     alt: "Gel para stencil premium en formato bote",
-    shortDescription:
-      "Gel de transferencia para stencil con acabado nítido y fijación fiable.",
     description:[
       "Es un producto de alta calidad, muy fácil de extender y agradable en la piel. No necesita agitarse ni volcar el bote. Con sistema de extracción por bomba (más cómodo e higiénico). Fabricado con jugo puro de aloe vera Barbadensis Miller cultivo ecológico.",
       "MODO DE USO: El gel Stencil Premium de Aloe Tattoo es un producto de alta calidad que no precisa agitarse antes de su uso, por lo que una sola gota sirve para fijar una plantilla de dibujo semejante a un cuadrado de 15cmx15cm de lado. Extienda el gel en el área a tatuar hasta que la piel presente un aspecto casi seco. Aplique la plantilla del dibujo y espere de 3 a 5 segundos antes de retirarla. Deje pasar de 8 a 10 minutos antes de comenzar a tatuar. Trabaje de abajo a arriba, ocasionalmente limpiando el exceso de tinta. Ideal para realismos."
@@ -158,8 +149,6 @@ export const products = [
     unit: "220ml",
     image: "images/productos/red_out.png",
     alt: "Bote de espuma calmante bioactiva Red Out para la piel en estudio",
-    shortDescription:
-      "Solucón jabonosa librre de sulfatos de Aloe Tattoo.",
     description:[
       "Solución jabonosa - libre de PEG, sulfatos y conservantes - compuesta de agentes tenso-activos de origen natural y de agentes bio-activos procedentes de la flor de la Camomila (cultivo ecológico), que le confieren a la espuma un notable efecto calmante e higienizante sobre pieles irritadas durante y al finalizar el proceso del tatuaje.",
       "Instrucciones de uso: aplicar la espuma generada por 1-2 pulsaciones sobre la piel previamente humedecida, durante las 'paradas' en el tatuaje y al finalizar el mismo. Masajear suavemente con las yemas de los dedos. Dejar actuar al producto al menos 2 minutos. Aclarar con agua y secar con toallitas de papel tissue sin frotar la piel.",
@@ -183,8 +172,6 @@ export const products = [
     unit: "250ml",
     image: "images/productos/biotatum1.png",
     alt: "Bote de espuma calmante bioactiva Red Out para la piel en estudio",
-    shortDescription:
-      "Jabón profesional a base de aceite de oliva y aloe vera",
     description:
       "Green Soap + Aloe es un concentrado de jabón verde natural diseñado para artistas del tatuaje. Garantiza una limpieza higiénica de la piel antes, durante y después de la sesión. Su fórmula con aceite de oliva y zumo de aloe vera elimina suavemente la tinta, la sangre y la vaselina sin irritar la piel. Los ingredientes naturales aseguran una limpieza eficaz y segura.",
     gallery: [
@@ -210,8 +197,6 @@ export const products = [
     unit: "1000ml",
     image: "images/productos/biotatum-royal-jelly-cannabis.png",
     alt: "Vaselina profesional para tatuadores con cannabis",
-    shortDescription:
-      "Vaselina profesional especialmente formulada para su uso durante el proceso del tatuaje.",
     description:[
       "Vaselina profesional formulada especialmente para su uso durante el proceso del tatuaje. Enriquecida con manteca de karité (Butyrospermum Parkii Butter), aceite de semilla de cáñamo (Cannabis Sativa Seed Oil) y pantenol, que nutren, calman y protegen la piel contra la sequedad.",
       "No elimina el diseño transferido ni irrita la piel. Su aroma neutro y fresco ofrece mayor comodidad durante el trabajo."
@@ -238,8 +223,6 @@ export const products = [
     unit: "250ml",
     image: "images/productos/transfer.png",
     alt: "Frasco de Copy Cream Transfer para trabajo de transferencia",
-    shortDescription:
-      "Solución para transferencia de plantillas.",
     description:[
       "Garantiza una transferencia precisa, limpia y duradera de los diseños de tatuajes desde la plantilla a la piel: las líneas se mantienen nítidas y fáciles de seguir durante toda la sesión.",
       "Su fórmula es resistente a las manchas y a la decoloración, manteniendo la nitidez incluso durante largas sesiones de tatuaje.",
@@ -267,8 +250,6 @@ export const products = [
     unit: "150ml",
     image: "images/productos/mixing-solution.png",
     alt: "Frasco de Mixing Solution para trabajo de mezcla",
-    shortDescription:
-      "Solución para diluir tinta de tatuaje.",
     description:[
       "Solución profesional para diluir y humedecer pigmentos de tatuaje.",
       "Gracias al pantenol, ayuda a obtener la consistencia perfecta sin alterar la intensidad del color y mejora la comodidad durante el proceso de tatuado.",
@@ -295,8 +276,6 @@ export const products = [
     unit: "20ml",
     image: "images/productos/rapid-repair.png",
     alt: "Frasco de Rapid Repair Cream para trabajo de reparación",
-    shortDescription:
-      "Cuidado intensivo y protección del tatuaje",
     description:[
         "BioTaTum Professional Rapid Repair Cream es una crema especializada para el cuidado diario de la piel tatuada. Su textura ligera y no grasa hidrata, protege y mantiene el confort de la piel, ayudando a conservar su equilibrio natural.",
         "Gracias al pantenol y la vitamina E, calma e hidrata la piel, reforzando su barrera natural y manteniendo la intensidad de los colores del tatuaje. Forma una capa protectora transpirable que evita la pérdida de humedad. Libre de colorantes y fragancias, es apta para pieles sensibles.",
@@ -323,8 +302,6 @@ export const products = [
     unit: "150ml",
     image: "images/productos/special-shading.png",
     alt: "Frasco de Special Shading Solution para trabajo de sombreado",
-    shortDescription:
-      "Solución para sombreado en formato 150 ml, uso profesional en estudio.",
     description:[
       "Special Shading Solution de Aloe Tattoo es la solución de mezcla ideal para todos los colores y marcas de tinta para tatuaje.",
       "Libre de conservantes artificiales y especialmente formulado para crear degradados en tintas negras y grises así como en color, el Special Shading Solution puede utilizarse para cualquier técnica o estilo de tatuaje."
@@ -347,8 +324,6 @@ export const products = [
     unit: "150ml",
     image: "images/productos/lofty1.png",
     alt: "Bálsamo tipo butter Lofty Bloom Butter Balm para cuidado de la piel",
-    shortDescription:
-      "Bálsamo de Aloe Tattoo para hidratar y cuidar la piel en fase de aftercare.",
     description:[
       "Al realizar un tatuaje, es de suma importancia controlar los procesos inflamatorios y oxidativos que se producen en la piel con el fin de acelerar la curación y minimizar las cicatrices en la zona tatuada.",
       "Para lograr esto LOFTY BLOOM Tattoo Butter Balm de Aloe Tattoo contiene únicamente ingredientes 100% naturales que combinan propiedades anti-inflamatorias y anti-oxidantes. Tocoferoles naturales (vitamina E natural)",
@@ -376,8 +351,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/stencil-eraser.png",
     alt: "Spray borrador de stencil en envase para estudio",
-    shortDescription:
-      "Spray para corregir o retirar stencil de Aloe Tattoo",
     description:[
       "Tatto stencil eraser de Aloe Tattoo es un producto creado para borrar la plantilla de dibujo sobre la piel de forma cómoda y segura, incluso hasta una hora después del secado de la plantilla. ¡Ya se terminaron los problemas a la hora de borrar el transfer: eraser de Aloe Tattoo no deja la piel irritada una vez que ha eliminado el dibujo!",
       "INSTRUCCIONES DE USO: Para obtener los mejores resultados utilice un disco desmaquillador de algodón o una compresa de gasa estéril. Frote la piel con movimientos circulares y en sentidos opuestos hasta que desaparezca el dibujo. Después limpie la piel con agua destilada, sin jabón."
@@ -404,8 +377,6 @@ export const products = [
     unit: "250 ml",
     image: "images/productos/hornet-honey.png",
     alt: "Stencil Honey Hornet para estudio",
-    shortDescription:
-      "Stencil Honey Hornet para estudio.",
     description:[
       "El Stencil de Hornet, hará que tu dibujo quede pegado durante horas mientras trabajas, haciendo que no tengas que preocuparte de cómo van a quedar de definidas las líneas, ya que aguantarán mucho más de lo que imaginas.",
       "Además, cuenta con un suave aroma a miel, el cuál gustará a cualquier persona."
@@ -432,8 +403,6 @@ export const products = [
     unit: "220 ml",
     image: "images/productos/hornet-butter.png",
     alt: "Honey Butter Hornet para estudio",
-    shortDescription:
-      "Honey Butter Hornet para estudio.",
     description:[
       "Uno de los mejores Butter que podrás probar, ideal para usar mientras tatúas, ya que por su aroma a miel y textura suave permite trabajarlo cómodamente sin llegar a derretirse. Llegando a reducir la rojez e inflamación, calma la piel y evita la mezcla de pigmentos",
       "Fabricado con productos naturales, entre ellos la manteca de Karité, extracto de miel, aceite de caléndula, manteca de mango, aceite de sésamo, cera de abejas, vitamina E...."
@@ -460,8 +429,6 @@ export const products = [
     unit: "550 ml",
     image: "images/productos/hornet-spray.PNG",
     alt: "Pulverizador Hornet para estudio",
-    shortDescription:
-      "Pulverizador Hornet de 550 ml cómodo y estable.",
     description:[
       "Spray pulverizador 550 ml, de diseño cómodo y estable, debido a que el agua queda en la parte inferior, lo que lo hace más estable y cómo para ponerlo en la mesa de tatuar, en el carrito.",
       "Además, su diseño lo hace único e impactante a la vista, tanto del tatuador, como de la persona que es tatuada."
@@ -484,8 +451,6 @@ export const products = [
     unit: "220 ml",
     image: "images/productos/hornet-cleaning.PNG",
     alt: "Hornet Cleaning Foam para estudio",
-    shortDescription:
-      "Hornet Cleaning Foam para estudio con aroma a miel.",
     description:[
       "El foam ideal para mantener la piel hidratada y reducir el enrojecimiento.",
       "Con el inconfundible aroma a miel de hornet garantizará el confort del/la tatuador/a y del/la cliente/a."
@@ -508,8 +473,6 @@ export const products = [
     unit: "750ml",
     image: "images/productos/hornet-honey-soap.png",
     alt: "Hornet Honey Soap para estudio",
-    shortDescription:
-      "Jabón concentrado elaborado con extracto de miel",
     description:[
       "Jabón concentrado elaborado con extracto de miel, su envase de cartón 100% reciclado y reciclable cumple con nuestra responsabilidad ecológica.",
       "Sin parabenos, hecho en España y no testado en animales, dilución del 10%.",
@@ -536,8 +499,6 @@ export const products = [
     unit: "250 ml",
     image: "images/productos/blacklabel-proton.png",
     alt: "Black Label Protón Professional Stencil Primer 250 ml",
-    shortDescription:
-      "Stencil primer profesional de máxima fijación para sesiones largas y trabajos de alta precisión.",
     description: [
       "La versión más potente, precisa y exclusiva de nuestra línea profesional.",
       "Diseñado para artistas que exigen el máximo control, ofrece una fijación extrema y una estabilidad superior en todo tipo de pieles y sesiones largas.",
@@ -561,8 +522,6 @@ export const products = [
     unit: "250 ml",
     image: "images/productos/evolution-proton.png",
     alt: "Evolution Protón Professional Stencil Primer 250 ml",
-    shortDescription:
-      "Stencil primer Pro Line con alta duración y transferencia limpia para trabajos exigentes.",
     description: [
       "Este nuevo producto va aún más allá, superando a sus predecesores con una duración de hasta 20 horas o más, permitiendo incluso dejar el tatuaje marcado para continuar la sesión al día siguiente.",
       "Con una textura similar a una cera, al aplicarlo sobre la piel se extiende fácilmente y permite una adherencia excepcional de la plantilla sin formar bolsas ni expandirse, gracias a su formulación magistral.",
@@ -586,8 +545,6 @@ export const products = [
     unit: "200 ml",
     image: "images/productos/proton-origins.png",
     alt: "Protón Origins Professional Stencil Primer 200 ml",
-    shortDescription:
-      "Stencil líquido profesional para una transferencia rápida, limpia y precisa.",
     description: [
       "protón Origins Professional Stencil Primer es un stencil líquido, que al colocarlo sobre la piel y expandirlo ves como rápidamente se extiende y el calco se pega sobre ella de una manera excepcional, no creando bolsas y evitando la expansión de la plantilla por su formulación magistral.",
     ],
@@ -609,8 +566,6 @@ export const products = [
     unit: "250 ml",
     image: "images/productos/proton-remover.png",
     alt: "Protón Stencil Remover & Skin Cleanser Azul 250 ml",
-    shortDescription:
-      "Limpiador y removedor de stencil con aroma a menta para preparar y corregir la piel.",
     description: [
       "Tu nuevo aliado imprescindible para preparar la piel y corregir cualquier error de calco durante el proceso de tatuaje.",
       "Esta fórmula avanzada ha sido desarrollada en nuestros laboratorios para ofrecer un rendimiento excepcional: elimina incluso los stencil más resistentes sin agredir la piel, dejándola perfectamente lista para recibir el nuevo calco, con olor a Menta.",
@@ -633,8 +588,6 @@ export const products = [
     unit: "250 ml",
     image: "images/productos/proton-remover-rosa.png",
     alt: "Protón Stencil Remover & Skin Cleanser Rosa 250 ml",
-    shortDescription:
-      "Limpiador y removedor de stencil con aroma a golosina para preparar y corregir la piel.",
     description: [
       "Tu nuevo aliado imprescindible para preparar la piel y corregir cualquier error de calco durante el proceso de tatuaje.",
       "Esta fórmula avanzada ha sido desarrollada en nuestros laboratorios para ofrecer un rendimiento excepcional: elimina incluso los stencil más resistentes sin agredir la piel, dejándola perfectamente lista para recibir el nuevo calco, con olor a Golosina.",
@@ -657,8 +610,6 @@ export const products = [
     unit: "250 ml",
     image: "images/productos/proton-cristal-blue.png",
     alt: "Protón Cristal Blue Shading Solution 250 ml",
-    shortDescription:
-      "Solución cosmética astringente profesional para calmar la piel y acompañar el proceso de tatuaje.",
     description: [
       "Protón Cristal Blue Shading Solution es una solución cosmética astringente de uso profesional, desarrollada específicamente para acompañar el proceso artístico del tatuaje.",
       "Su fórmula exclusiva, basada en conocimientos magistrales tradicionales colombianos y fabricada íntegramente en España bajo estrictos controles sanitarios, está diseñada para calmar la piel durante los trabajos más exigentes.",
@@ -685,8 +636,6 @@ export const products = [
     unit: "250 ml",
     image: "images/productos/proton-cristal-pink.png",
     alt: "Protón Cristal Pink Shading Solution 250 ml",
-    shortDescription:
-      "Solución cosmética astringente profesional para calmar la piel durante trabajos exigentes.",
     description: [
       "Protón Cristal Pink Shading Solution es una solución cosmética astringente de uso profesional, desarrollada específicamente para acompañar el proceso artístico del tatuaje.",
       "Su fórmula exclusiva, basada en conocimientos magistrales tradicionales colombianos y fabricada íntegramente en España bajo estrictos controles sanitarios, está diseñada para calmar la piel durante los trabajos más exigentes.",
@@ -713,8 +662,6 @@ export const products = [
     unit: "220 ml",
     image: "images/productos/proton-pink-foamer.png",
     alt: "Pink Foamer Protón espuma limpiadora 220 ml",
-    shortDescription:
-      "Espuma limpiadora con pantenol, alantoína y aloe vera, con aroma a golosina.",
     description: [
       "Pink Foamer Protón es el espumizador revolucionario que incorpora el Soap más avanzado del mercado, formulado con ingredientes bioactivos de la más alta calidad.",
       "Enriquecido con pantenol, alantoína y aloe vera, este espumizador no solo limpia profundamente, sino que también cuida y repara la piel del cliente, proporcionando un alivio inmediato durante el proceso de tatuaje.",
@@ -746,8 +693,6 @@ export const products = [
     unit: "220 ml",
     image: "images/productos/proton-green-foamer.png",
     alt: "Blue Foamer Protón espuma limpiadora 220 ml",
-    shortDescription:
-      "Espuma limpiadora con pantenol, alantoína y aloe vera, con aroma a menta.",
     description: [
       "Blue Foamer Protón es el espumizador revolucionario que incorpora el Soap más avanzado del mercado, formulado con ingredientes bioactivos de la más alta calidad.",
       "Enriquecido con pantenol, alantoína y aloe vera, este espumizador no solo limpia profundamente, sino que también cuida y repara la piel del cliente, proporcionando un alivio inmediato durante el proceso de tatuaje.",
@@ -780,8 +725,6 @@ export const products = [
     unit: "220 ml",
     image: "images/productos/proton-blue-foamer.png",
     alt: "Green Foamer Protón espuma limpiadora 220 ml",
-    shortDescription:
-      "Espuma limpiadora con pantenol, alantoína y aloe vera, con aroma a melón.",
     description: [
       "Green Foamer Protón es el espumizador revolucionario que incorpora el Soap más avanzado del mercado, formulado con ingredientes bioactivos de la más alta calidad.",
       "Enriquecido con pantenol, alantoína y aloe vera, este espumizador no solo limpia profundamente, sino que también cuida y repara la piel del cliente, proporcionando un alivio inmediato durante el proceso de tatuaje.",
@@ -814,8 +757,6 @@ export const products = [
     unit: "1 L",
     image: "images/productos/proton-pink-soap.png",
     alt: "Pink Soap Protón concentrado 1 litro",
-    shortDescription:
-      "Jabón concentrado con pantenol, alantoína y aloe vera, con fragancia dulce de fresa.",
     description: [
       "Limpia, protege y calma la piel con una fórmula avanzada que combina ciencia y naturaleza.",
       "Diseñado para ofrecer la máxima eficacia durante el proceso de tatuaje, este jabón concentrado rosa es todo lo que necesitas para garantizar una experiencia cómoda y profesional.",
@@ -848,8 +789,6 @@ export const products = [
     unit: "1 L",
     image: "images/productos/proton-blue-soap.png",
     alt: "Blue Soap Protón concentrado 1 litro",
-    shortDescription:
-      "Jabón concentrado con pantenol, alantoína y aloe vera, con aroma a menta.",
     description: [
       "Limpia, protege y calma la piel con una fórmula avanzada que combina ciencia y naturaleza.",
       "Diseñado para ofrecer la máxima eficacia durante el proceso de tatuaje, este jabón concentrado rosa es todo lo que necesitas para garantizar una experiencia cómoda y profesional.",
@@ -882,8 +821,6 @@ export const products = [
     unit: "1 L",
     image: "images/productos/proton-green-soap.png",
     alt: "Green Soap Protón concentrado 1 litro",
-    shortDescription:
-      "Jabón concentrado con pantenol, alantoína y aloe vera, con fragancia de melón.",
     description: [
       "Limpia, protege y calma la piel con una fórmula avanzada que combina ciencia y naturaleza.",
       "Diseñado para ofrecer la máxima eficacia durante el proceso de tatuaje, este jabón concentrado rosa es todo lo que necesitas para garantizar una experiencia cómoda y profesional.",
@@ -916,8 +853,6 @@ export const products = [
     unit: "250 ml",
     image: "images/productos/proton-tattoo-cream.png",
     alt: "Protón Tattoo Cream Made by Nature 250 ml",
-    shortDescription:
-      "Manteca para usar durante el tatuaje, con extractos naturales y textura controlada.",
     description: [
       "Es la mejor manteca que puedes usar mientras tatuas por su contenido en Extractos Naturales.",
       "Protón Tattoo Cream tiene una textura suave y aceitosa, pero sin derretirse cuando la colocamos encima del guante para ir agregando a la piel poco a poco.",
@@ -942,8 +877,6 @@ export const products = [
     unit: "250 ml",
     image: "images/productos/proton-process-butter.png",
     alt: "Protón Origins Process Butter 250 ml",
-    shortDescription:
-      "Manteca original de Protón para el proceso de tatuaje, con textura suave y aroma característico.",
     description: [
       "Es la manteca ORIGINAL de Protón, la que lo empezó todo.",
       "Diseñada para el proceso de tatuaje (y para que la piel lo agradezca desde el primer minuto), combina una selección premium de aceites esenciales y Vitamina E para mantener la piel más elástica, más cómoda y mejor cuidada mientras trabajas.",
@@ -969,8 +902,6 @@ export const products = [
     unit: "250 ml",
     image: "images/productos/proton-cbd-butter.png",
     alt: "CBD Proton Tattoo Butter Made by Nature 250 ml",
-    shortDescription:
-      "Tattoo butter con CBD, extractos naturales y textura controlada para el proceso de tatuado.",
     description: [
       "Descubre una de las formulaciones más prodigiosas y únicas de los laboratorios de Protón Europa: CBD Protón Tattoo Butter.",
       "Esta crema se ha diseñado meticulosamente para ofrecer la mejor experiencia durante el proceso de tatuado, gracias a su contenido de extractos naturales y su pureza excepcional.",
@@ -1000,8 +931,6 @@ export const products = [
     unit: "250 ml",
     image: "images/productos/proton-coors-obsession.png",
     alt: "Protón Colours Obsession Tattoo Butter 250 ml",
-    shortDescription:
-      "Tattoo butter disponible en varios colores, aromas y extractos específicos.",
     description: [
       "Creada con 7 Colores diferentes.",
       "Pero no solo son colores... Cada Mantenca tiene unos aceites esenciales y extractos relacionados con su Olor y Color.",
@@ -1070,8 +999,6 @@ export const products = [
     unit: "200 ml",
     image: "images/productos/proton-finish-photo.png",
     alt: "Photo Finish Protón 200 ml",
-    shortDescription:
-      "Gel transparente de acabado para aplicar al finalizar el tatuaje y mejorar el resultado visual.",
     description: [
       "Photo Finish Protón es el finish premium, un gel transparente de consistencia media diseñado para aplicarse justo al finalizar el tatuaje y conseguir un acabado visual impecable.",
       "Su combinación de Aloe Vera, Glicerina y Pantenolactúa de forma inmediata sobre la piel: reduce la rojez, disminuye el sangrado visible, realza el contraste y la saturación y deja el tatuaje listo para fotos nítidas, limpias y espectaculares.",
@@ -1094,8 +1021,6 @@ export const products = [
     unit: "250 ml",
     image: "images/productos/proton-liquid.png",
     alt: "Liquid Solidifier Protón 250 ml",
-    shortDescription:
-      "Polvo solidificante profesional para convertir líquidos en sólido estable en segundos.",
     description: [
       "Protón Liquid Solidifier es un polvo solidificante de grado profesional, diseñado para estudios de tatuaje y piercing que trabajan bajo los más altos estándares de higiene, control y responsabilidad ambiental.",
       "Su fórmula granular de acción rápida, convierte cualquier líquido en un sólido estable en cuestión de segundos, permitiendo una eliminación limpia, segura y completamente controlada.",
@@ -1119,8 +1044,6 @@ export const products = [
     unit: "100 hojas",
     image: "images/productos/real-thermal-paper.PNG",
     alt: "Real Thermal Paper 100 unidades",
-    shortDescription:
-      "Papel termotransferible para impresión de stencils.",
     description:
       "Papel de primera calidad para diseños de tatuaje, ideal para usarse con impresora térmica.",
     tags: ["material sanitario", "stencil", "impresión", "papel"],
@@ -1141,8 +1064,6 @@ export const products = [
     unit: "100 unidades",
     image: "images/productos/real-thermal-roll1.png",
     alt: "Real Thermal Roll 100 unidades",
-    shortDescription:
-      "Roll de papel termotransferible para impresión de stencils.",
     description:[
       "Presentamos el nuevo rollo de papel thermal de la marca REAL diseñado para aquellos artistas que necesitan sus plantillas con la mayor nitidez posible y una resistencia máxima en cada calco.",
       "Con un tamaño de 21 centímetros de ancho por 30 metros de largo lo hace compatible con la mayoría de las termocopiadoras existentes del mercado."  
@@ -1170,8 +1091,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/real-boligrafo.PNG",
     alt: "Real Brush Marker 1 unidad",
-    shortDescription:
-      "Bolígrafo doble para freehand, con tinta de color violeta y punta fina para trazos precisos.",
     description:[
       "Este Bolígrafo se compone de una punta súper finita y otra más ancha para trazos más anchos.",
       "De un color violeta perfecto para freehand y retocar calcos sobre la piel."
@@ -1194,8 +1113,6 @@ export const products = [
     unit: "120 ml",
     image: "images/productos/real-tinta.PNG",
     alt: "Real Freehand Ink 100 ml",
-    shortDescription:
-      "Tinta hectográfica de genciana para freehand, con color violeta y punta fina para trazos precisos.",
     description:
       "Tinta Hectográfica REAL FREEHAND diseñada para crear a mano alzada y crean tus propias plantillas. Disponible en color violeta.",
     tags: ["material sanitario", "stencil", "impresión", "brocha"],
@@ -1216,8 +1133,6 @@ export const products = [
     unit: "120 ml",
     image: "images/productos/real-stencil-printer.png",
     alt: "Real Stencil Printer 120 ml",
-    shortDescription:
-      "Tinta hectográfica compatible con impresoras ECO TANK.",
     description:[
       "Tinta hectográfica compatible con impresoras ECO TANK.",
       "Envase de 120 ml",
@@ -1241,8 +1156,6 @@ export const products = [
     unit: "100 unidades",
     image: "images/productos/real-stencil-true-crystal-clear.png",
     alt: "Real Stencil True Crystal Clear 100 unidades",
-    shortDescription:
-      "Real Stencil True Crystal Clear 100 unidades",
     description:[
       "Es el papel transparente ideal para tus plantillas. Úsalo con tu termocopiadora habitual. ",
       "Pack de 100 unidades."],
@@ -1264,8 +1177,6 @@ export const products = [
     unit: "500 unidades",
     image: "images/productos/real-stencil-paper.png",
     alt: "Real Stencil Paper 500 unidades",
-    shortDescription:
-      "Real Stencil Paper 500 unidades",
     description:[
       "Es el papel ideal para imprimir plantillas con nuestra tinta hectográfica Real Stencil Printer. Pero también válido para utilizar en termocopiadora. ",
       "Pack de 500 unidades."],
@@ -1287,8 +1198,6 @@ export const products = [
     unit: "30 metros",
     image: "images/productos/real-mapping-string.png",
     alt: "Real Mapping String 30 metros",
-    shortDescription:
-      "Real Mapping String 30 metros",
     description:[
       "El marcador REAL Mapping String viene listo y pre-entintado para realizar líneas perfectas sobre la piel y obtener las referencias necesarias para realizar un trabajo preciso.",
       "Perfecto para guiarte a la hora de realizar distintos tipos de tatuajes, gracias a sus 30 metros de longitud y la cuchilla de corte precisa puedes elegir el tamaño de hilo que requieres para tu sesión.",
@@ -1316,10 +1225,10 @@ export const products = [
     unit: "50 unidades",
     image: "images/productos/real-dry-wipes1.png",
     alt: "Real Dry Wipes 50 unidades",
-    shortDescription:
-      "Real Dry Wipes 50 unidades",
     description:[
-      "Real Dry Wipes 50 unidades",
+      "Las REAL Dry Wipes son servilletas para la limpieza profesional, elaboradas con 100 % fibra de algodón natural vegetal.",
+      "Súper absorbentes y suaves al contacto con la piel, ayudan a retirar el exceso de tinta para mantener una buena visibilidad durante la sesión.",
+      "Biodegradables y disponibles en paquetes de 50 unidades."
     ],
     gallery: [
       "images/productos/real-dry-wipes1.png",
@@ -1345,8 +1254,6 @@ export const products = [
     unit: "180 ml",
     image: "images/productos/yummy-stencil.png",
     alt: "Stencil Yummy 180",
-    shortDescription:
-      "Stencil Yummy 180ml.",
     description:[
       "Déjate conquistar por el aroma que desprende el nuevo Stencil de la marca YUMMY, transpórtate hasta tu infancia en cada calco con el olor a chicle que desprende.",
       "Además, este bonito osito cuenta con una textura líquida y suave que hará de cada sesión una experencia en si misma."
@@ -1369,8 +1276,6 @@ export const products = [
     unit: "260 ml",
     image: "images/productos/eclipse.png",
     alt: "Eclipse Tattoo Ink 100 ml",
-    shortDescription:
-      "Eclipse Tattoo Ink 100 ml",
     description: [
       "Eclipse se distingue en el ámbito de las tintas para tatuajes por su calidad suprema y su profundo tono negro, garantizando una definición y durabilidad sobresaliente sobre diferentes tipos de dermis.",
       "Avalada por su conformidad con las exigencias de la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS) y alineada con los estándares de la regulación REACH de la Unión Europea, esta tinta asegura tanto seguridad como excelencia.",
@@ -1393,8 +1298,6 @@ export const products = [
     unit: "30 ml",
     image: "images/productos/vicious-black.png",
     alt: "Vicious Black Vice Colors 30 ml",
-    shortDescription:
-      "Vicious Black Vice Colors 30 ml",
     description: [
       "Ideal para todo tipo de estilos, desde lineas finas hasta trabajos de relleno y sombreado, VICE se adapta perfectamente a tu técnica y a cualquier máquina.",
       "Pigmento artístico no apto para uso en la piel."
@@ -1417,8 +1320,6 @@ export const products = [
     unit: "50 ml",
     image: "images/productos/vivious-black50.png",
     alt: "Vicious Black Vice Colors 50 ml",
-    shortDescription:
-      "Vicious Black Vice Colors 50 ml",
     description: [
       "Ideal para todo tipo de estilos, desde lineas finas hasta trabajos de relleno y sombreado, VICE se adapta perfectamente a tu técnica y a cualquier máquina.",
       "Pigmento artístico no apto para uso en la piel."
@@ -1441,8 +1342,6 @@ export const products = [
     unit: "250 ml",
     image: "images/productos/vicious-black250.png",
     alt: "Vicious Black Vice Colors 250 ml",
-    shortDescription:
-      "Vicious Black Vice Colors 250 ml",
     description: [
       "Ideal para todo tipo de estilos, desde lineas finas hasta trabajos de relleno y sombreado, VICE se adapta perfectamente a tu técnica y a cualquier máquina.",
       "Pigmento artístico no apto para uso en la piel."
@@ -1465,8 +1364,6 @@ export const products = [
     unit: "500 ml",
     image: "images/productos/vicious-black500.png",
     alt: "Vicious Black Vice Colors 500 ml",
-    shortDescription:
-      "Vicious Black Vice Colors 500 ml",
     description: [
       "Ideal para todo tipo de estilos, desde lineas finas hasta trabajos de relleno y sombreado, VICE se adapta perfectamente a tu técnica y a cualquier máquina.",
       "Pigmento artístico no apto para uso en la piel."
@@ -1489,8 +1386,6 @@ export const products = [
     unit: "30 ml",
     image: "images/productos/hype-30ml.png",
     alt: "Hype Ink Black 30 ml",
-    shortDescription:
-      "Hype Ink Black 30 ml",
     description: [
       "Creada por artistas profesionales obsesionados con la búsqueda de la perfección. Negro profundo, limpio y preciso: justo lo que necesitas para que tus trabajos artísticos destaquen de verdad.",
       "Tinta formulada para garantizar una aplicación fluida, desempeño constante y resultados profesionales.",
@@ -1514,8 +1409,6 @@ export const products = [
     unit: "100 ml",
     image: "images/productos/hype-100ml.png",
     alt: "Hype Ink Black 100 ml",
-    shortDescription:
-      "Hype Ink Black 100 ml",
     description: [
       "Creada por artistas profesionales obsesionados con la búsqueda de la perfección. Negro profundo, limpio y preciso: justo lo que necesitas para que tus trabajos artísticos destaquen de verdad.",
       "Tinta formulada para garantizar una aplicación fluida, desempeño constante y resultados profesionales.",
@@ -1539,8 +1432,6 @@ export const products = [
     unit: "200 ml",
     image: "images/productos/hype-200ml.png",
     alt: "Hype Ink Black 200 ml",
-    shortDescription:
-      "Hype Ink Black 200 ml",
     description: [
       "Creada por artistas profesionales obsesionados con la búsqueda de la perfección. Negro profundo, limpio y preciso: justo lo que necesitas para que tus trabajos artísticos destaquen de verdad.",
       "Tinta formulada para garantizar una aplicación fluida, desempeño constante y resultados profesionales.",
@@ -1564,8 +1455,6 @@ export const products = [
     unit: "100 unidades",
     image: "images/productos/termo-spirit.png",
     alt: "Termocopiador PAPEL SPIRIT Thermal Normal",
-    shortDescription:
-      "Termocopiador PAPEL SPIRIT Thermal Normal",
     description: [
       "Papel hectografico para diseños de tattoo que se quieran reproducir con copiadora o impresora térmica.",
       "Color del calco en la piel: azul/violeta.",
@@ -1590,8 +1479,6 @@ export const products = [
     unit: "100 unidades",
     image: "images/productos/termo-long-spirit.png",
     alt: "Termocopiador PAPEL SPIRIT Thermal Largo",
-    shortDescription:
-      "Termocopiador PAPEL SPIRIT Thermal Largo",
     description: [
       "Papel transfer hectográfico para temocopiadora marca Spirit.",
       "Tamaño 21.6CM X 35,56CM Largo",
@@ -1614,8 +1501,6 @@ export const products = [
     unit: "500 ml",
     image: "images/productos/blue-soap-ice1.png",
     alt: "Blue Ice Soap 500 ml",
-    shortDescription:
-      "Blue Ice Soap",
     description: [
       "Jabón azul de Blue Ice formulado para la limpieza y desinfección del tatuaje mientras se está realizando.",
       "Refresca la piel y reduce la inflamación causada por el uso de las agujas, reduciendo la irritación y el enrojecimiento de la piel. ",
@@ -1641,11 +1526,9 @@ export const products = [
     unit: "120 ml",
     image: "images/productos/blue-ice.png",
     alt: "Blue Ice Cream",
-    shortDescription:
-      "Blue Ice Cream",
     description: [
-      "Crema de tatuajes de la marca Blue Ice.",
-      "Disponible en 100 ml.",
+      "Blue ice es una crema especialmente diseñada para los tatuadores, durante el proceso de realización del tatuaje. ",
+      "Sus componentes naturales hecho con extracto de Papaya y Coco, junto con otros componentes regenerantes, actuan cada vez que se utiliza en la piel, reduciendo la coloración y el sangrado y regenerando rápidamente la piel.",
     ],
     tags: ["blue-ice", "cream", "tattoo", "cream"],
     featured: false,
@@ -1668,8 +1551,6 @@ export const products = [
     unit: "120 ml",
     image: "images/productos/blue-ice-cbd.png",
     alt: "Blue Ice CBD",
-    shortDescription:
-      "Blue Ice CBD",
     description: [
       "Blue ice CBD es una crema especialmente diseñada para los tatuadores, durante el proceso de realización del tatuaje.",
       "Vegana 100% Mantiene más  tiempo el calco mientras alivia y refresca la zona mientras se tatúa desde el primer minuto.",
@@ -1695,8 +1576,6 @@ export const products = [
     unit: "",
     image: "images/productos/derm-x1.png",
     alt: "Derm-X",
-    shortDescription:
-      "Adhesivo médico para la protección de tu tatuaje.",
     description: [
       "Derm-X es un adhesivo médico de alta precisión para la proteción de tu tatuaje.",
       "Derm•X está formulado con cianoacrilato de grado médico, diseñado para sellar y proteger la piel recién tatuada, asegurando una cicatrización óptima, reduciendo el riesgo de infección y preservando unos colores más vivos.",
@@ -1720,8 +1599,6 @@ export const products = [
     unit: "100 unidades",
     image: "images/productos/guantes-nitrilo.png",
     alt: "Caja de guantes de nitrilo desechables para estudio de tatuaje",
-    shortDescription:
-      "Guantes desechables de nitrilo en caja de 100 unidades. Disponibles en varios colores.",
     description:
       "Guantes de nitrilo sin polvo pensados para protección e higiene en sesión. Buen ajuste y tacto para trabajo preciso. En colores negro y violeta. Caja de 100 unidades.",
     tags: ["material sanitario", "protección", "higiene", "guantes", "nitrilo", "desechables"],
@@ -1748,8 +1625,6 @@ export const products = [
     unit: "100 unidades",
     image: "images/productos/guantes-latex.png",
     alt: "Caja de guantes de látex sin polvo para uso profesional",
-    shortDescription:
-      "Guantes de látex sin polvo en caja de 100 unidades para protección en estudio.",
     description:
       "Guantes de látex sin polvo para uso profesional. Ideales cuando buscas una alternativa al nitrilo manteniendo buena sensibilidad táctil.",
     tags: ["protección", "higiene", "guantes", "látex", "sin polvo"],
@@ -1775,8 +1650,6 @@ export const products = [
     unit: "100 unidades",
     image: "images/productos/rasuradoras.png",
     alt: "Paquete de rasuradoras de doble hoja desechables para estudio",
-    shortDescription:
-      "Rasuradoras de doble hoja en formato práctico para preparación de piel.",
     description:
       "Rasuradoras de doble hoja con peine de color verde. Presentación en caja de 100 unidades.",
     tags: ["material sanitario", "rasuradora", "preparación", "piel"],
@@ -1797,8 +1670,6 @@ export const products = [
     unit: "100 unidades",
     image: "images/productos/depresores-madera.png",
     alt: "Depresores de lengua de madera embolsados para estudio",
-    shortDescription:
-      "Depresores de madera en bolsa de 100 unidades para aplicación y mezcla.",
     description:
       "Depresores de madera desechables, útiles para extender productos, mezclar o trabajar la zona con control. Formato caja de 100 unidades.",
     tags: ["material sanitario", "depresores", "madera", "estudio"],
@@ -1819,8 +1690,6 @@ export const products = [
     unit: "100 unidades",
     image: "images/productos/servilletas-absorbentes.png",
     alt: "Servilletas absorbentes 30 por 30 centímetros en paquete",
-    shortDescription:
-      "Servilletas absorbentes 30x30 cm, paquete de 100 unidades.",
     description:
       "Servilletas de uso en sesión para absorber y trabajar con comodidad. Medidas 30x30 cm, presentación de 100 unidades.",
     tags: ["consumibles", "servilletas", "absorbente", "30x30"],
@@ -1841,8 +1710,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/papel-camilla-polipropileno.png",
     alt: "Rollo de papel camilla de polipropileno con precorte para camilla",
-    shortDescription:
-      "Papel camilla de polipropileno con precorte. Disponible en negro y rosa.",
     description:
       "Rollo de papel camilla de polipropileno con precorte  cada 40cm para proteger la camilla y facilitar el cambio entre clientes. Muy agradable al tacto. Elige color al pedir.",
     tags: ["material sanitario", "papel camilla", "polipropileno", "precorte"],
@@ -1867,8 +1734,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/papel-camilla-resistente.png",
     alt: "Rollo de papel camilla resistente sin precorte",
-    shortDescription:
-      "Papel camilla resistente sin precorte, formato de 1 unidad (rollo).",
     description:
       "Papel camilla de mayor resistencia sin precorte, pensado para sesiones largas y cambios puntuales.",
     tags: ["material sanitario", "camilla", "papel camilla", "resistente"],
@@ -1889,8 +1754,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/papel-camilla-bicapa.png",
     alt: "Rollo de papel camilla bicapa con precorte",
-    shortDescription:
-      "Papel camilla bicapa con precorte para protección cómoda de la camilla.",
     description:
       "Rollo de papel camilla celulosa con precorte cada 50cm para una mayor comodidad.",
     tags: ["material sanitario", "camilla", "papel camilla", "bicapa", "precorte"],
@@ -1911,8 +1774,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/film-rosa.png",
     alt: "Rollo de film transparente para cubrir y proteger la piel o material",
-    shortDescription:
-      "Film transparente en rollo. Elige medida entre 30x300 y 45x300.",
     description:
       "Film transparente para uso en estudio. Disponible en distintas medidas de rollo, selecciona la opción al consultar por WhatsApp.",
     tags: ["consumibles", "film", "transparente", "barrera"],
@@ -1937,8 +1798,6 @@ export const products = [
     unit: "50x120",
     image: "images/productos/film-negro.png",
     alt: "Film negro para protección en estudio de tatuaje, formato 50x120",
-    shortDescription:
-      "Film negro en formato 50x120 para cubrir zona de trabajo o piel según uso.",
     description:
       "Film negro de uso profesional en estudio. Formato indicado 50x120 consulta detalles de presentación al pedir.",
     tags: ["consumibles", "film", "negro", "barrera"],
@@ -1959,8 +1818,6 @@ export const products = [
     unit: "12 unidades",
     image: "images/productos/vendas.png",
     alt: "Paquete de vendas grip para estudio de tatuaje",
-    shortDescription:
-      "Vendas grip en paquete de 12 unidades. Disponibles en negro y azul.",
     description:
       "Vendas de agarre para fijación muy resistentes. Presentación en caja de 12 unidades. Indica color al pedir por WhatsApp.",
     tags: ["material sanitario", "vendas", "grip", "fijación"],
@@ -1989,8 +1846,6 @@ export const products = [
     unit: "12 unidades",
     image: "images/productos/esparadrapo1.png",
     alt: "Esparadrapo en rollo o caja para fijación en estudio",
-    shortDescription:
-      "Esparadrapo textil, paquete de 12 unidades para uso profesional.",
     description:
       "Esparadrapo textil para fijar apósitos o material con buena adherencia y retirada controlada. Formato de 12 unidades.",
     tags: ["consumibles", "esparadrapo", "tela", "fijación"],
@@ -2011,8 +1866,6 @@ export const products = [
     unit: "50 unidades",
     image: "images/productos/esparadrapo.png",
     alt: "Servilletas bicapa en paquete de 50 unidades para estudio",
-    shortDescription:
-      "Servilletas bicapa, paquete de 50 unidades. Disponibles en negro y rosa.",
     description:
       "Servilletas de estructura bicapa para absorción y manejo en sesión. Presentación de 50 unidades. Indica color al pedir por WhatsApp.",
     tags: ["consumibles", "servilletas", "bicapa", "negro", "rosa"],
@@ -2041,8 +1894,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/esterilizador.png",
     alt: "Esterilizador ultravioleta modelo 1 Pro para material de estudio",
-    shortDescription:
-      "Esterilizador UV 1 Pro para ciclo de desinfección de instrumental y accesorios compatibles.",
     description:
       "Equipo de esterilización por luz ultravioleta pensado para entornos profesionales. Consulta uso, compatibilidades y mantenimiento al pedir.",
     tags: ["desinfección", "esterilizador", "UV", "higiene", "estudio"],
@@ -2063,8 +1914,6 @@ export const products = [
     unit: "6 unidades · 140m",
     image: "images/productos/papel-secamanos.png",
     alt: "Pack de papel secamanos para baño o aseo del estudio",
-    shortDescription:
-      "Bobina de papel secamanos, pack de 6 unidades.",
     description:
       "Bobina de papel secamanos, pack de 6 unidades, 140 metros por unidad. Ideal para alto tránsito.",
     tags: ["material sanitario", "papel", "secamanos", "higiene"],
@@ -2085,8 +1934,6 @@ export const products = [
     unit: "5 unidades",
     image: "images/productos/sabana-ajustable.png",
     alt: "Sábanas ajustables desechables para camilla de tatuaje",
-    shortDescription:
-      "Sábanas ajustables en bolsa de 5 unidades. Disponibles en blanco y negro.",
     description:[
       "Sábanas con ajuste para camilla en formato bolsa de 5 unidades.",
       "Extremos con plástico ajustable, ideales para evitar manchas de tinta en la camilla. Elige color al pedir.",
@@ -2117,8 +1964,6 @@ export const products = [
     unit: "200 unidades",
     image: "images/productos/bolsas-esterilizadoras.png",
     alt: "Bolsas para esterilización en autoclave, caja de 200 unidades",
-    shortDescription:
-      "Bolsas esterilizadoras en caja de 200 unidades. Varios tamaños según medida.",
     description:
       "Bolsas autoadhesivas para la esterilización, resistentes y de alta calidad. Caja de 200 unidades. Disponible en diferentes medidas. Consultar stock y precio por WhatsApp.",
     tags: ["esterilizacion", "bolsas", "autoclave"],
@@ -2145,8 +1990,6 @@ export const products = [
     unit: "100 unidades",
     image: "images/productos/capsulas-1.png",
     alt: "Cápsulas con base para pigmentos en formato caja de 100 unidades",
-    shortDescription:
-      "Cápsulas con base en caja de 100 unidades. Varios diámetros según medida.",
     description:
       "Cápsulas desechables con base estable para trabajar cómodamente en sesión. Cajas de 100 unidades",
     tags: ["consumibles", "cápsulas", "tinta", "pigmento", "estudio"],
@@ -2172,8 +2015,6 @@ export const products = [
     unit: "2L",
     image: "images/productos/cubo.png",
     alt: "Contenedor rígido para residuos punzantes de 2 litros",
-    shortDescription:
-      "Contenedor para agujas y material punzante, capacidad 2 litros.",
     description:
       "Recipiente de seguridad para el depósito de agujas y residuos cortopunzantes según protocolo del estudio.",
     tags: ["esterilizacion", "contenedor", "residuos", "desinfección"],
@@ -2194,8 +2035,6 @@ export const products = [
     unit: "500ml",
     image: "images/productos/botella.png",
     alt: "Botella tipo bóxer de 500 ml para pulverizar o aplicar líquido en sesión",
-    shortDescription:
-      "Botella bóxer de 500 ml, formato habitual para líquidos de trabajo en estudio.",
     description:
       "Botella con rosca y boquilla tipo bóxer para dispensar líquidos de forma controlada. Uso profesional en tatuaje. Consulta compatibilidad de contenido.",
     tags: ["material sanitario", "botella", "bóxer", "pulverizar", "estudio"],
@@ -2223,8 +2062,6 @@ export const products = [
     unit: "100 unidades",
     image: "images/productos/mangas1.png",
     alt: "Mangas desechables para brazos en caja de 100 unidades",
-    shortDescription:
-      "Mangas desechables para brazos, bolsa de 100 unidades.",
     description:[
       "Protección desechable para antebrazo durante la sesión. Material ligero y práctico para mantener la higiene de la zona de trabajo.",
       "Presentación en caja de 100 unidades.",
@@ -2251,8 +2088,6 @@ export const products = [
     unit: "500ml",
     image: "images/productos/alcohol-96.png",
     alt: "Envase de alcohol etílico al 96% en presentación 500 ml",
-    shortDescription:
-      "Alcohol etílico al 96 %, frasco de 500 ml para limpieza y desinfección en estudio.",
     description:
       "Antiséptico y bactericida para piel sana, destinado al uso sanitario, clínico y hospitalario, con actividad desinfectante, prepara la piel para trabajar en ella. Solo uso externo.",
     tags: ["esterilizacion", "alcohol", "limpieza", "estudio"],
@@ -2273,8 +2108,6 @@ export const products = [
     unit: "50 unidades",
     image: "images/productos/vasos-plastico (2).png",
     alt: "Vasos de plástico negros desechables en paquete de 50 unidades",
-    shortDescription:
-      "Vasos de plástico negro, paquete de 50 unidades para mezcla o pigmento.",
     description:
       "Vasos desechables de color negro, útiles para diluir tinta o organizar pigmentos en sesión. Presentación en caja de 50 unidades.",
     tags: ["consumibles", "vasos", "plástico", "negro", "pigmento"],
@@ -2293,16 +2126,14 @@ export const products = [
     price:8.07,
     currency:"EUR",
     unit:"30 unidades",
-    image:"images/productos/empapadores1.png",
+    image:"images/productos/empapadores.png",
     alt:"Empapadores para camilla de tatuaje",
-    shortDescription:"Empapadores estériles de alta absorción",
     description:[
       "Almohadillas estériles de alta absorción, especialmente diseñadas para proteger la piel y retirar eficazmente el exceso de tinta y líquidos tras finalizar un tatuaje.",
       "40 x 60 cm de tamaño, caja de 30 unidades."
     ],
     gallery:[
-      "images/productos/empapadores1.png",
-      "images/productos/empapadores2.png",
+      "images/productos/empapadores.png",
     ],
     tags:["material sanitario", "empapadores", "camilla", "tatuaje"],
     featured:false,
@@ -2321,7 +2152,6 @@ export const products = [
     unit:"1 unidad",
     image:"images/productos/camilla-hidraulica1.png",
     alt:"Sillón Camilla Hidráulica Premium Luxury",
-    shortDescription:"Sillón Camilla Hidráulica Premium Luxury",
     description:[
       "El Sillón Camilla Hidráulico Premium Luxury está diseñado para ofrecer comodidad, estabilidad y versatilidad en el trabajo profesional.",
       "Cuenta con estructura metálica reforzada, tapizado en PVC Premium y acolchado de alta densidad.",
@@ -2351,8 +2181,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/aguja-rl.jpeg",
     alt: "Aguja RL 1RL para tatuaje",
-    shortDescription:
-      "Aguja Tsunami 3RL para tatuaje.",
     description:[
       "Cartucho con membrana, fabricado con los mejores materiales. Cuidando al máximo cada detalle en su fabricación, totalmente configuradas por profesionales. Incorporan membrana de seguridad antifluidos.",
       "Envasadas individualmente y esterilizadas con E.O gas.",
@@ -2384,8 +2212,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/aguja-rl.jpeg",
     alt: "Aguja RL 3RL para tatuaje",
-    shortDescription:
-      "Aguja Tsunami 3RL para tatuaje.",
     description:[
       "Cartucho con membrana, fabricado con los mejores materiales. Cuidando al máximo cada detalle en su fabricación, totalmente configuradas por profesionales. Incorporan membrana de seguridad antifluidos.",
       "Envasadas individualmente y esterilizadas con E.O gas.",
@@ -2417,8 +2243,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/aguja-rl.jpeg",
     alt: "Aguja RL 5RL para tatuaje",
-    shortDescription:
-      "Aguja Tsunami 5RL para tatuaje.",
     description:[
       "Cartucho con membrana, fabricado con los mejores materiales. Cuidando al máximo cada detalle en su fabricación, totalmente configuradas por profesionales. Incorporan membrana de seguridad antifluidos.",
       "Envasadas individualmente y esterilizadas con E.O gas.",
@@ -2449,8 +2273,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/aguja-rl.jpeg",
     alt: "Aguja RL 7RL para tatuaje",
-    shortDescription:
-      "Aguja Tsunami 7RL para tatuaje.",
     description:[
       "Cartucho con membrana, fabricado con los mejores materiales. Cuidando al máximo cada detalle en su fabricación, totalmente configuradas por profesionales. Incorporan membrana de seguridad antifluidos.",
       "Envasadas individualmente y esterilizadas con E.O gas.",
@@ -2481,8 +2303,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/aguja-rl.jpeg",
     alt: "Aguja RL 9RL para tatuaje",
-    shortDescription:
-      "Aguja Tsunami 9RL para tatuaje.",
     description:[
       "Cartucho con membrana, fabricado con los mejores materiales. Cuidando al máximo cada detalle en su fabricación, totalmente configuradas por profesionales. Incorporan membrana de seguridad antifluidos.",
       "Envasadas individualmente y esterilizadas con E.O gas.",
@@ -2512,8 +2332,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/aguja-rl.jpeg",
     alt: "Aguja RL 11RL para tatuaje",
-    shortDescription:
-      "Aguja Tsunami 11RL para tatuaje.",
     description:[
       "Cartucho con membrana, fabricado con los mejores materiales. Cuidando al máximo cada detalle en su fabricación, totalmente configuradas por profesionales. Incorporan membrana de seguridad antifluidos.",
       "Envasadas individualmente y esterilizadas con E.O gas.",
@@ -2543,8 +2361,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/aguja-rl.jpeg",
     alt: "Aguja RL 14RL para tatuaje",
-    shortDescription:
-      "Aguja Tsunami 14RL para tatuaje.",
     description:[
       "Cartucho con membrana, fabricado con los mejores materiales. Cuidando al máximo cada detalle en su fabricación, totalmente configuradas por profesionales. Incorporan membrana de seguridad antifluidos.",
       "Envasadas individualmente y esterilizadas con E.O gas.",
@@ -2574,8 +2390,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/aguja-rl.jpeg",
     alt: "Aguja RL 18RL para tatuaje",
-    shortDescription:
-      "Aguja Tsunami 18RL para tatuaje.",
     description:[
       "Cartucho con membrana, fabricado con los mejores materiales. Cuidando al máximo cada detalle en su fabricación, totalmente configuradas por profesionales. Incorporan membrana de seguridad antifluidos.",
       "Envasadas individualmente y esterilizadas con E.O gas.",
@@ -2605,8 +2419,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/aguja-rs.png",
     alt: "Aguja RS 3RS para tatuaje",
-    shortDescription:
-      "Aguja Tsunami 3RS para tatuaje.",
     description:[
       "Cartucho con membrana, fabricado con los mejores materiales. Cuidando al máximo cada detalle en su fabricación, totalmente configuradas por profesionales. Incorporan membrana de seguridad antifluidos.",
       "Envasadas individualmente y esterilizadas con E.O gas.",
@@ -2635,8 +2447,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/aguja-rs.png",
     alt: "Aguja RS 5RS para tatuaje",
-    shortDescription:
-      "Aguja Tsunami 5RS para tatuaje.",
     description:[
       "Cartucho con membrana, fabricado con los mejores materiales. Cuidando al máximo cada detalle en su fabricación, totalmente configuradas por profesionales. Incorporan membrana de seguridad antifluidos.",
       "Envasadas individualmente y esterilizadas con E.O gas.",
@@ -2666,8 +2476,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/aguja-rs.png",
     alt: "Aguja RS 7RS para tatuaje",
-    shortDescription:
-      "Aguja Tsunami 7RS para tatuaje.",
     description:[
       "Cartucho con membrana, fabricado con los mejores materiales. Cuidando al máximo cada detalle en su fabricación, totalmente configuradas por profesionales. Incorporan membrana de seguridad antifluidos.",
       "Envasadas individualmente y esterilizadas con E.O gas.",
@@ -2697,8 +2505,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/aguja-rs.png",
     alt: "Aguja RS 9RS para tatuaje",
-    shortDescription:
-      "Aguja Tsunami 9RS para tatuaje.",
     description:[
       "Cartucho con membrana, fabricado con los mejores materiales. Cuidando al máximo cada detalle en su fabricación, totalmente configuradas por profesionales. Incorporan membrana de seguridad antifluidos.",
       "Envasadas individualmente y esterilizadas con E.O gas.",
@@ -2728,8 +2534,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/aguja-rs.png",
     alt: "Aguja RS 11RS para tatuaje",
-    shortDescription:
-      "Aguja Tsunami 11RS para tatuaje.",
     description:[
       "Cartucho con membrana, fabricado con los mejores materiales. Cuidando al máximo cada detalle en su fabricación, totalmente configuradas por profesionales. Incorporan membrana de seguridad antifluidos.",
       "Envasadas individualmente y esterilizadas con E.O gas.",
@@ -2759,8 +2563,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/aguja-rs.png",
     alt: "Aguja RS 14RS para tatuaje",
-    shortDescription:
-      "Aguja Tsunami 14RS para tatuaje.",
     description:[
       "Cartucho con membrana, fabricado con los mejores materiales. Cuidando al máximo cada detalle en su fabricación, totalmente configuradas por profesionales. Incorporan membrana de seguridad antifluidos.",
       "Envasadas individualmente y esterilizadas con E.O gas.",
@@ -2790,8 +2592,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/aguja-rs.png",
     alt: "Aguja RS 18RS para tatuaje",
-    shortDescription:
-      "Aguja Tsunami 18RS para tatuaje.",
     description:[
       "Cartucho con membrana, fabricado con los mejores materiales. Cuidando al máximo cada detalle en su fabricación, totalmente configuradas por profesionales. Incorporan membrana de seguridad antifluidos.",
       "Envasadas individualmente y esterilizadas con E.O gas.",
@@ -2821,8 +2621,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/aguja-m.png",
     alt: "Aguja M 5M para tatuaje",
-    shortDescription:
-      "Aguja Tsunami 5M para tatuaje.",
     description:[
       "Cartucho con membrana, fabricado con los mejores materiales. Cuidando al máximo cada detalle en su fabricación, totalmente configuradas por profesionales. Incorporan membrana de seguridad antifluidos.",
       "Envasadas individualmente y esterilizadas con E.O gas.",
@@ -2852,8 +2650,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/aguja-m.png",
     alt: "Aguja M 7M para tatuaje",
-    shortDescription:
-      "Aguja Tsunami 7M para tatuaje.",
     description:[
       "Cartucho con membrana, fabricado con los mejores materiales. Cuidando al máximo cada detalle en su fabricación, totalmente configuradas por profesionales. Incorporan membrana de seguridad antifluidos.",
       "Envasadas individualmente y esterilizadas con E.O gas.",
@@ -2883,8 +2679,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/aguja-m.png",
     alt: "Aguja M 9M para tatuaje",
-    shortDescription:
-      "Aguja Tsunami 9M para tatuaje.",
     description:[
       "Cartucho con membrana, fabricado con los mejores materiales. Cuidando al máximo cada detalle en su fabricación, totalmente configuradas por profesionales. Incorporan membrana de seguridad antifluidos.",
       "Envasadas individualmente y esterilizadas con E.O gas.",
@@ -2914,8 +2708,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/aguja-m.png",
     alt: "Aguja M 11M para tatuaje",
-    shortDescription:
-      "Aguja Tsunami 11M para tatuaje.",
     description:[
       "Cartucho con membrana, fabricado con los mejores materiales. Cuidando al máximo cada detalle en su fabricación, totalmente configuradas por profesionales. Incorporan membrana de seguridad antifluidos.",
       "Envasadas individualmente y esterilizadas con E.O gas.",
@@ -2945,8 +2737,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/aguja-m.png",
     alt: "Aguja M 13M para tatuaje",
-    shortDescription:
-      "Aguja Tsunami 13M para tatuaje.",
     description:[
       "Cartucho con membrana, fabricado con los mejores materiales. Cuidando al máximo cada detalle en su fabricación, totalmente configuradas por profesionales. Incorporan membrana de seguridad antifluidos.",
       "Envasadas individualmente y esterilizadas con E.O gas.",
@@ -2976,8 +2766,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/aguja-m.png",
     alt: "Aguja M 15M para tatuaje",
-    shortDescription:
-      "Aguja Tsunami 15M para tatuaje.",
     description:[
       "Cartucho con membrana, fabricado con los mejores materiales. Cuidando al máximo cada detalle en su fabricación, totalmente configuradas por profesionales. Incorporan membrana de seguridad antifluidos.",
       "Envasadas individualmente y esterilizadas con E.O gas.",
@@ -3007,8 +2795,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/aguja-m.png",
     alt: "Aguja M 17M para tatuaje",
-    shortDescription:
-      "Aguja Tsunami 17M para tatuaje.",
     description:[
       "Cartucho con membrana, fabricado con los mejores materiales. Cuidando al máximo cada detalle en su fabricación, totalmente configuradas por profesionales. Incorporan membrana de seguridad antifluidos.",
       "Envasadas individualmente y esterilizadas con E.O gas.",
@@ -3038,8 +2824,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/aguja-m.png",
     alt: "Aguja M 23M para tatuaje",
-    shortDescription:
-      "Aguja Tsunami 23M para tatuaje.",
     description:[
       "Cartucho con membrana, fabricado con los mejores materiales. Cuidando al máximo cada detalle en su fabricación, totalmente configuradas por profesionales. Incorporan membrana de seguridad antifluidos.",
       "Envasadas individualmente y esterilizadas con E.O gas.",
@@ -3068,8 +2852,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/aguja-m.png",
     alt: "Aguja M 25M para tatuaje",
-    shortDescription:
-      "Aguja Tsunami 25M para tatuaje.",
     description:[
       "Cartucho con membrana, fabricado con los mejores materiales. Cuidando al máximo cada detalle en su fabricación, totalmente configuradas por profesionales. Incorporan membrana de seguridad antifluidos.",
       "Envasadas individualmente y esterilizadas con E.O gas.",
@@ -3098,8 +2880,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/aguja-m.png",
     alt: "Aguja M 27M para tatuaje",
-    shortDescription:
-      "Aguja Tsunami 27M para tatuaje.",
     description:[
       "Cartucho con membrana, fabricado con los mejores materiales. Cuidando al máximo cada detalle en su fabricación, totalmente configuradas por profesionales. Incorporan membrana de seguridad antifluidos.",
       "Envasadas individualmente y esterilizadas con E.O gas.",
@@ -3129,8 +2909,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/aguja-cm.png",
     alt: "Aguja CM 5CM para tatuaje",
-    shortDescription:
-      "Aguja Tsunami 5CM para tatuaje.",
     description:[
       "Cartucho con membrana, fabricado con los mejores materiales. Cuidando al máximo cada detalle en su fabricación, totalmente configuradas por profesionales. Incorporan membrana de seguridad antifluidos.",
       "Envasadas individualmente y esterilizadas con E.O gas.",
@@ -3160,8 +2938,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/aguja-cm.png",
     alt: "Aguja CM 7CM para tatuaje",
-    shortDescription:
-      "Aguja Tsunami 7CM para tatuaje.",
     description:[
       "Cartucho con membrana, fabricado con los mejores materiales. Cuidando al máximo cada detalle en su fabricación, totalmente configuradas por profesionales. Incorporan membrana de seguridad antifluidos.",
       "Envasadas individualmente y esterilizadas con E.O gas.",
@@ -3191,8 +2967,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/aguja-cm.png",
     alt: "Aguja CM 9CM para tatuaje",
-    shortDescription:
-      "Aguja Tsunami 9CM para tatuaje.",
     description:[
       "Cartucho con membrana, fabricado con los mejores materiales. Cuidando al máximo cada detalle en su fabricación, totalmente configuradas por profesionales. Incorporan membrana de seguridad antifluidos.",
       "Envasadas individualmente y esterilizadas con E.O gas.",
@@ -3223,8 +2997,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/aguja-cm.png",
     alt: "Aguja CM 11CM para tatuaje",
-    shortDescription:
-      "Aguja Tsunami 11CM para tatuaje.",
     description:[
       "Cartucho con membrana, fabricado con los mejores materiales. Cuidando al máximo cada detalle en su fabricación, totalmente configuradas por profesionales. Incorporan membrana de seguridad antifluidos.",
       "Envasadas individualmente y esterilizadas con E.O gas.",
@@ -3255,8 +3027,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/aguja-cm.png",
     alt: "Aguja CM 13CM para tatuaje",
-    shortDescription:
-      "Aguja Tsunami 13CM para tatuaje.",
     description:[
       "Cartucho con membrana, fabricado con los mejores materiales. Cuidando al máximo cada detalle en su fabricación, totalmente configuradas por profesionales. Incorporan membrana de seguridad antifluidos.",
       "Envasadas individualmente y esterilizadas con E.O gas.",
@@ -3287,8 +3057,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/aguja-cm.png",
     alt: "Aguja CM 15CM para tatuaje",
-    shortDescription:
-      "Aguja Tsunami 15CM para tatuaje.",
     description:[
       "Cartucho con membrana, fabricado con los mejores materiales. Cuidando al máximo cada detalle en su fabricación, totalmente configuradas por profesionales. Incorporan membrana de seguridad antifluidos.",
       "Envasadas individualmente y esterilizadas con E.O gas.",
@@ -3319,8 +3087,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/aguja-cm.png",
     alt: "Aguja CM 17CM para tatuaje",
-    shortDescription:
-      "Aguja Tsunami 17CM para tatuaje.",
     description:[
       "Cartucho con membrana, fabricado con los mejores materiales. Cuidando al máximo cada detalle en su fabricación, totalmente configuradas por profesionales. Incorporan membrana de seguridad antifluidos.",
       "Envasadas individualmente y esterilizadas con E.O gas.",
@@ -3350,8 +3116,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/aguja-cm.png",
     alt: "Aguja CM 19CM para tatuaje",
-    shortDescription:
-      "Aguja Tsunami 19CM para tatuaje.",
     description:[
       "Cartucho con membrana, fabricado con los mejores materiales. Cuidando al máximo cada detalle en su fabricación, totalmente configuradas por profesionales. Incorporan membrana de seguridad antifluidos.",
       "Envasadas individualmente y esterilizadas con E.O gas.",
@@ -3381,8 +3145,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/aguja-cm.png",
     alt: "Aguja CM 23CM para tatuaje",
-    shortDescription:
-      "Aguja Tsunami 23CM para tatuaje.",
     description:[
       "Cartucho con membrana, fabricado con los mejores materiales. Cuidando al máximo cada detalle en su fabricación, totalmente configuradas por profesionales. Incorporan membrana de seguridad antifluidos.",
       "Envasadas individualmente y esterilizadas con E.O gas.",
@@ -3412,8 +3174,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/aguja-cm.png",
     alt: "Aguja CM 25CM para tatuaje",
-    shortDescription:
-      "Aguja Tsunami 25CM para tatuaje.",
     description:[
       "Cartucho con membrana, fabricado con los mejores materiales. Cuidando al máximo cada detalle en su fabricación, totalmente configuradas por profesionales. Incorporan membrana de seguridad antifluidos.",
       "Envasadas individualmente y esterilizadas con E.O gas.",
@@ -3442,8 +3202,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/aguja-cm.png",
     alt: "Aguja CM 27CM para tatuaje",
-    shortDescription:
-      "Aguja Tsunami 27CM para tatuaje.",
     description:[
       "Cartucho con membrana, fabricado con los mejores materiales. Cuidando al máximo cada detalle en su fabricación, totalmente configuradas por profesionales. Incorporan membrana de seguridad antifluidos.",
       "Envasadas individualmente y esterilizadas con E.O gas.",
@@ -3473,7 +3231,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/shapu-rl.JPG",
     alt: "Aguja Shapu 1RL para tatuaje",
-    shortDescription: "Aguja Shapu línea RL para tatuaje.",
     description: [
       "Shapu combina precisión japonesa y materiales de alta calidad para ofrecer agujas fiables y estables.",
       "Utilizamos un método de soldadura de baja temperatura y libre de plomo que protege la integridad del acero, evita que se desafile la punta y garantiza una unión firme y duradera.",
@@ -3505,7 +3262,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/shapu-rl.JPG",
     alt: "Aguja Shapu 3RL para tatuaje",
-    shortDescription: "Aguja Shapu línea RL para tatuaje.",
     description: [
       "Shapu combina precisión japonesa y materiales de alta calidad para ofrecer agujas fiables y estables.",
       "Utilizamos un método de soldadura de baja temperatura y libre de plomo que protege la integridad del acero, evita que se desafile la punta y garantiza una unión firme y duradera.",
@@ -3537,7 +3293,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/shapu-rl.JPG",
     alt: "Aguja Shapu 5RL para tatuaje",
-    shortDescription: "Aguja Shapu línea RL para tatuaje.",
     description: [
       "Shapu combina precisión japonesa y materiales de alta calidad para ofrecer agujas fiables y estables.",
       "Utilizamos un método de soldadura de baja temperatura y libre de plomo que protege la integridad del acero, evita que se desafile la punta y garantiza una unión firme y duradera.",
@@ -3569,7 +3324,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/shapu-rl.JPG",
     alt: "Aguja Shapu 7RL para tatuaje",
-    shortDescription: "Aguja Shapu línea RL para tatuaje.",
     description: [
       "Shapu combina precisión japonesa y materiales de alta calidad para ofrecer agujas fiables y estables.",
       "Utilizamos un método de soldadura de baja temperatura y libre de plomo que protege la integridad del acero, evita que se desafile la punta y garantiza una unión firme y duradera.",
@@ -3601,7 +3355,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/shapu-rl.JPG",
     alt: "Aguja Shapu 9RL para tatuaje",
-    shortDescription: "Aguja Shapu línea RL para tatuaje.",
     description: [
       "Shapu combina precisión japonesa y materiales de alta calidad para ofrecer agujas fiables y estables.",
       "Utilizamos un método de soldadura de baja temperatura y libre de plomo que protege la integridad del acero, evita que se desafile la punta y garantiza una unión firme y duradera.",
@@ -3633,7 +3386,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/shapu-rl.JPG",
     alt: "Aguja Shapu 11RL para tatuaje",
-    shortDescription: "Aguja Shapu línea RL para tatuaje.",
     description: [
       "Shapu combina precisión japonesa y materiales de alta calidad para ofrecer agujas fiables y estables.",
       "Utilizamos un método de soldadura de baja temperatura y libre de plomo que protege la integridad del acero, evita que se desafile la punta y garantiza una unión firme y duradera.",
@@ -3664,7 +3416,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/shapu-rl.JPG",
     alt: "Aguja Shapu 14RL para tatuaje",
-    shortDescription: "Aguja Shapu línea RL para tatuaje.",
     description: [
       "Shapu combina precisión japonesa y materiales de alta calidad para ofrecer agujas fiables y estables.",
       "Utilizamos un método de soldadura de baja temperatura y libre de plomo que protege la integridad del acero, evita que se desafile la punta y garantiza una unión firme y duradera.",
@@ -3695,7 +3446,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/shapu-rl.JPG",
     alt: "Aguja Shapu 18RL para tatuaje",
-    shortDescription: "Aguja Shapu línea RL para tatuaje.",
     description: [
       "Shapu combina precisión japonesa y materiales de alta calidad para ofrecer agujas fiables y estables.",
       "Utilizamos un método de soldadura de baja temperatura y libre de plomo que protege la integridad del acero, evita que se desafile la punta y garantiza una unión firme y duradera.",
@@ -3725,7 +3475,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/shapu-rs.JPG",
     alt: "Aguja Shapu 3RS para tatuaje",
-    shortDescription: "Aguja Shapu línea RS para tatuaje.",
     description: [
       "Shapu combina precisión japonesa y materiales de alta calidad para ofrecer agujas fiables y estables.",
       "Utilizamos un método de soldadura de baja temperatura y libre de plomo que protege la integridad del acero, evita que se desafile la punta y garantiza una unión firme y duradera.",
@@ -3755,7 +3504,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/shapu-rs.JPG",
     alt: "Aguja Shapu 5RS para tatuaje",
-    shortDescription: "Aguja Shapu línea RS para tatuaje.",
     description: [
       "Shapu combina precisión japonesa y materiales de alta calidad para ofrecer agujas fiables y estables.",
       "Utilizamos un método de soldadura de baja temperatura y libre de plomo que protege la integridad del acero, evita que se desafile la punta y garantiza una unión firme y duradera.",
@@ -3786,7 +3534,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/shapu-rs.JPG",
     alt: "Aguja Shapu 7RS para tatuaje",
-    shortDescription: "Aguja Shapu línea RS para tatuaje.",
     description: [
       "Shapu combina precisión japonesa y materiales de alta calidad para ofrecer agujas fiables y estables.",
       "Utilizamos un método de soldadura de baja temperatura y libre de plomo que protege la integridad del acero, evita que se desafile la punta y garantiza una unión firme y duradera.",
@@ -3817,7 +3564,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/shapu-rs.JPG",
     alt: "Aguja Shapu 9RS para tatuaje",
-    shortDescription: "Aguja Shapu línea RS para tatuaje.",
     description: [
       "Shapu combina precisión japonesa y materiales de alta calidad para ofrecer agujas fiables y estables.",
       "Utilizamos un método de soldadura de baja temperatura y libre de plomo que protege la integridad del acero, evita que se desafile la punta y garantiza una unión firme y duradera.",
@@ -3848,7 +3594,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/shapu-rs.JPG",
     alt: "Aguja Shapu 11RS para tatuaje",
-    shortDescription: "Aguja Shapu línea RS para tatuaje.",
     description: [
       "Shapu combina precisión japonesa y materiales de alta calidad para ofrecer agujas fiables y estables.",
       "Utilizamos un método de soldadura de baja temperatura y libre de plomo que protege la integridad del acero, evita que se desafile la punta y garantiza una unión firme y duradera.",
@@ -3878,7 +3623,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/shapu-rs.JPG",
     alt: "Aguja Shapu 14RS para tatuaje",
-    shortDescription: "Aguja Shapu línea RS para tatuaje.",
     description: [
       "Shapu combina precisión japonesa y materiales de alta calidad para ofrecer agujas fiables y estables.",
       "Utilizamos un método de soldadura de baja temperatura y libre de plomo que protege la integridad del acero, evita que se desafile la punta y garantiza una unión firme y duradera.",
@@ -3908,7 +3652,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/shapu-rs.JPG",
     alt: "Aguja Shapu 18RS para tatuaje",
-    shortDescription: "Aguja Shapu línea RS para tatuaje.",
     description: [
       "Shapu combina precisión japonesa y materiales de alta calidad para ofrecer agujas fiables y estables.",
       "Utilizamos un método de soldadura de baja temperatura y libre de plomo que protege la integridad del acero, evita que se desafile la punta y garantiza una unión firme y duradera.",
@@ -3938,7 +3681,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/shapu-m.JPG",
     alt: "Aguja Shapu 5M para tatuaje",
-    shortDescription: "Aguja Shapu Magnum M para tatuaje.",
     description: [
       "Shapu combina precisión japonesa y materiales de alta calidad para ofrecer agujas fiables y estables.",
       "Utilizamos un método de soldadura de baja temperatura y libre de plomo que protege la integridad del acero, evita que se desafile la punta y garantiza una unión firme y duradera.",
@@ -3969,7 +3711,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/shapu-m.JPG",
     alt: "Aguja Shapu 7M para tatuaje",
-    shortDescription: "Aguja Shapu Magnum M para tatuaje.",
     description: [
       "Shapu combina precisión japonesa y materiales de alta calidad para ofrecer agujas fiables y estables.",
       "Utilizamos un método de soldadura de baja temperatura y libre de plomo que protege la integridad del acero, evita que se desafile la punta y garantiza una unión firme y duradera.",
@@ -4000,7 +3741,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/shapu-m.JPG",
     alt: "Aguja Shapu 9M para tatuaje",
-    shortDescription: "Aguja Shapu Magnum M para tatuaje.",
     description: [
       "Shapu combina precisión japonesa y materiales de alta calidad para ofrecer agujas fiables y estables.",
       "Utilizamos un método de soldadura de baja temperatura y libre de plomo que protege la integridad del acero, evita que se desafile la punta y garantiza una unión firme y duradera.",
@@ -4031,7 +3771,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/shapu-m.JPG",
     alt: "Aguja Shapu 11M para tatuaje",
-    shortDescription: "Aguja Shapu Magnum M para tatuaje.",
     description: [
       "Shapu combina precisión japonesa y materiales de alta calidad para ofrecer agujas fiables y estables.",
       "Utilizamos un método de soldadura de baja temperatura y libre de plomo que protege la integridad del acero, evita que se desafile la punta y garantiza una unión firme y duradera.",
@@ -4062,7 +3801,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/shapu-m.JPG",
     alt: "Aguja Shapu 13M para tatuaje",
-    shortDescription: "Aguja Shapu Magnum M para tatuaje.",
     description: [
       "Shapu combina precisión japonesa y materiales de alta calidad para ofrecer agujas fiables y estables.",
       "Utilizamos un método de soldadura de baja temperatura y libre de plomo que protege la integridad del acero, evita que se desafile la punta y garantiza una unión firme y duradera.",
@@ -4093,7 +3831,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/shapu-m.JPG",
     alt: "Aguja Shapu 15M para tatuaje",
-    shortDescription: "Aguja Shapu Magnum M para tatuaje.",
     description: [
       "Shapu combina precisión japonesa y materiales de alta calidad para ofrecer agujas fiables y estables.",
       "Utilizamos un método de soldadura de baja temperatura y libre de plomo que protege la integridad del acero, evita que se desafile la punta y garantiza una unión firme y duradera.",
@@ -4124,7 +3861,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/shapu-m.JPG",
     alt: "Aguja Shapu 23M para tatuaje",
-    shortDescription: "Aguja Shapu Magnum M para tatuaje.",
     description: [
       "Shapu combina precisión japonesa y materiales de alta calidad para ofrecer agujas fiables y estables.",
       "Utilizamos un método de soldadura de baja temperatura y libre de plomo que protege la integridad del acero, evita que se desafile la punta y garantiza una unión firme y duradera.",
@@ -4155,7 +3891,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/shapu-rm.JPG",
     alt: "Aguja Shapu 5RM para tatuaje",
-    shortDescription: "Aguja Shapu Round Magnum RM para tatuaje.",
     description: [
       "Shapu combina precisión japonesa y materiales de alta calidad para ofrecer agujas fiables y estables.",
       "Utilizamos un método de soldadura de baja temperatura y libre de plomo que protege la integridad del acero, evita que se desafile la punta y garantiza una unión firme y duradera.",
@@ -4186,7 +3921,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/shapu-rm.JPG",
     alt: "Aguja Shapu 7RM para tatuaje",
-    shortDescription: "Aguja Shapu Round Magnum RM para tatuaje.",
     description: [
       "Shapu combina precisión japonesa y materiales de alta calidad para ofrecer agujas fiables y estables.",
       "Utilizamos un método de soldadura de baja temperatura y libre de plomo que protege la integridad del acero, evita que se desafile la punta y garantiza una unión firme y duradera.",
@@ -4217,7 +3951,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/shapu-rm.JPG",
     alt: "Aguja Shapu 9RM para tatuaje",
-    shortDescription: "Aguja Shapu Round Magnum RM para tatuaje.",
     description: [
       "Shapu combina precisión japonesa y materiales de alta calidad para ofrecer agujas fiables y estables.",
       "Utilizamos un método de soldadura de baja temperatura y libre de plomo que protege la integridad del acero, evita que se desafile la punta y garantiza una unión firme y duradera.",
@@ -4248,7 +3981,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/shapu-rm.JPG",
     alt: "Aguja Shapu 11RM para tatuaje",
-    shortDescription: "Aguja Shapu Round Magnum RM para tatuaje.",
     description: [
       "Shapu combina precisión japonesa y materiales de alta calidad para ofrecer agujas fiables y estables.",
       "Utilizamos un método de soldadura de baja temperatura y libre de plomo que protege la integridad del acero, evita que se desafile la punta y garantiza una unión firme y duradera.",
@@ -4279,7 +4011,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/shapu-rm.JPG",
     alt: "Aguja Shapu 13RM para tatuaje",
-    shortDescription: "Aguja Shapu Round Magnum RM para tatuaje.",
     description: [
       "Shapu combina precisión japonesa y materiales de alta calidad para ofrecer agujas fiables y estables.",
       "Utilizamos un método de soldadura de baja temperatura y libre de plomo que protege la integridad del acero, evita que se desafile la punta y garantiza una unión firme y duradera.",
@@ -4310,7 +4041,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/shapu-rm.JPG",
     alt: "Aguja Shapu 15RM para tatuaje",
-    shortDescription: "Aguja Shapu Round Magnum RM para tatuaje.",
     description: [
       "Shapu combina precisión japonesa y materiales de alta calidad para ofrecer agujas fiables y estables.",
       "Utilizamos un método de soldadura de baja temperatura y libre de plomo que protege la integridad del acero, evita que se desafile la punta y garantiza una unión firme y duradera.",
@@ -4341,7 +4071,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/shapu-rm.JPG",
     alt: "Aguja Shapu 19RM para tatuaje",
-    shortDescription: "Aguja Shapu Round Magnum RM para tatuaje.",
     description: [
       "Shapu combina precisión japonesa y materiales de alta calidad para ofrecer agujas fiables y estables.",
       "Utilizamos un método de soldadura de baja temperatura y libre de plomo que protege la integridad del acero, evita que se desafile la punta y garantiza una unión firme y duradera.",
@@ -4371,7 +4100,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/shapu-rm.JPG",
     alt: "Aguja Shapu 21RM para tatuaje",
-    shortDescription: "Aguja Shapu Round Magnum RM para tatuaje.",
     description: [
       "Shapu combina precisión japonesa y materiales de alta calidad para ofrecer agujas fiables y estables.",
       "Utilizamos un método de soldadura de baja temperatura y libre de plomo que protege la integridad del acero, evita que se desafile la punta y garantiza una unión firme y duradera.",
@@ -4401,7 +4129,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/shapu-rm.JPG",
     alt: "Aguja Shapu 23RM para tatuaje",
-    shortDescription: "Aguja Shapu Round Magnum RM para tatuaje.",
     description: [
       "Shapu combina precisión japonesa y materiales de alta calidad para ofrecer agujas fiables y estables.",
       "Utilizamos un método de soldadura de baja temperatura y libre de plomo que protege la integridad del acero, evita que se desafile la punta y garantiza una unión firme y duradera.",
@@ -4431,7 +4158,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/productos/shapu-rm.JPG",
     alt: "Aguja Shapu 27RM para tatuaje",
-    shortDescription: "Aguja Shapu Round Magnum RM para tatuaje.",
     description: [
       "Shapu combina precisión japonesa y materiales de alta calidad para ofrecer agujas fiables y estables.",
       "Utilizamos un método de soldadura de baja temperatura y libre de plomo que protege la integridad del acero, evita que se desafile la punta y garantiza una unión firme y duradera.",
@@ -4461,7 +4187,6 @@ export const products = [
     unit: "20 unidades",
     image: "images/productos/black-aguja.png",
     alt: "Aguja Black Mambo 3RLT para tatuaje",
-    shortDescription: "Aguja Black Mambo línea RLT para tatuaje.",
     description: [
       "Las agujas de acero quirúrgico de BLACK MAMBO están creadas con los más altos estándares de calidad.",
       "El mejor acero y la aleación perfecta, creado con la más alta precisión en Alemania.",
@@ -4492,7 +4217,6 @@ export const products = [
     unit: "20 unidades",
     image: "images/productos/black-aguja.png",
     alt: "Aguja Black Mambo 9RLT para tatuaje",
-    shortDescription: "Aguja Black Mambo línea RLT para tatuaje.",
     description: [
       "Las agujas de acero quirúrgico de BLACK MAMBO están creadas con los más altos estándares de calidad.",
       "El mejor acero y la aleación perfecta, creado con la más alta precisión en Alemania.",
@@ -4523,7 +4247,6 @@ export const products = [
     unit: "20 unidades",
     image: "images/productos/black-aguja.png",
     alt: "Aguja Black Mambo 7RS para tatuaje",
-    shortDescription: "Aguja Black Mambo línea RS para tatuaje.",
     description: [
       "Las agujas de acero quirúrgico de BLACK MAMBO están creadas con los más altos estándares de calidad.",
       "El mejor acero y la aleación perfecta, creado con la más alta precisión en Alemania.",
@@ -4554,7 +4277,6 @@ export const products = [
     unit: "20 unidades",
     image: "images/productos/black-aguja.png",
     alt: "Aguja Black Mambo 11RS para tatuaje",
-    shortDescription: "Aguja Black Mambo línea RS para tatuaje.",
     description: [
       "Las agujas de acero quirúrgico de BLACK MAMBO están creadas con los más altos estándares de calidad.",
       "El mejor acero y la aleación perfecta, creado con la más alta precisión en Alemania.",
@@ -4585,7 +4307,6 @@ export const products = [
     unit: "10 unidades",
     image: "images/productos/black-aguja.png",
     alt: "Aguja Black Mambo 9CM para tatuaje",
-    shortDescription: "Aguja Black Mambo Magnum Curva CM para tatuaje.",
     description: [
       "Las agujas de acero quirúrgico de BLACK MAMBO están creadas con los más altos estándares de calidad.",
       "El mejor acero y la aleación perfecta, creado con la más alta precisión en Alemania.",
@@ -4616,7 +4337,6 @@ export const products = [
     unit: "10 unidades",
     image: "images/productos/black-aguja.png",
     alt: "Aguja Black Mambo 15CM para tatuaje",
-    shortDescription: "Aguja Black Mambo Magnum Curva CM para tatuaje.",
     description: [
       "Las agujas de acero quirúrgico de BLACK MAMBO están creadas con los más altos estándares de calidad.",
       "El mejor acero y la aleación perfecta, creado con la más alta precisión en Alemania.",
@@ -4646,7 +4366,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/merchandising/cami-blanca.png",
     alt: "Camiseta de merchandising SANITATTOO",
-    shortDescription: "Camiseta oficial SanitattooSupply. Consulta tallas y stock por WhatsApp.",
     description:[
       "Camiseta oficial SanitattooSupply confeccionada en algodón premium para máxima comodidad y durabilidad.",
       "Diseño minimalista con identidad propia, perfecta para dentro y fuera del estudio.",
@@ -4685,7 +4404,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/merchandising/cami-negra-.png",
     alt: "Camiseta negra de merchandising SANITATTOO",
-    shortDescription: "Camiseta oficial SanitattooSupply. Consulta tallas y stock por WhatsApp.",
     description:[
       "Camiseta oficial SanitattooSupply confeccionada en algodón premium para máxima comodidad y durabilidad.",
       "Diseño minimalista con identidad propia, perfecta para dentro y fuera del estudio.",
@@ -4724,7 +4442,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/merchandising/cami-nueva.png",
     alt: "Camiseta blanca de merchandising SANITATTOO",
-    shortDescription: "Camiseta oficial SanitattooSupply nueva edición 2026.",
     description:[
       "Nueva edición SanitattooSupply con diseño renovado y esencia exclusiva.",
       "Una pieza creada para representar la marca con estilo y personalidad.",
@@ -4763,7 +4480,6 @@ export const products = [
     unit: "1 unidad",
     image: "images/merchandising/cami-nueva-negra.png",
     alt: "Camiseta negra de merchandising SANITATTOO",
-    shortDescription: "Camiseta oficial SanitattooSupply nueva edición 2026.",
     description:[
       "Nueva edición SanitattooSupply con diseño renovado y esencia exclusiva.",
       "Una pieza creada para representar la marca con estilo y personalidad.",
