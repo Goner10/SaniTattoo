@@ -16,6 +16,8 @@ const SLIDES = [
     image: "images/placeholders/emalla-banner.jpeg",
     imageAlt: "Emalla, cartuchos de agujas premium para tatuaje",
     dotLabel: "Mostrar banner de Emalla",
+    to: "/catalogo?brand=emalla",
+    linkLabel: "Ver agujas EMALLA en el catálogo",
   },
   {
     id: "aloe-tattoo",
@@ -50,7 +52,7 @@ function BannerImage({ slide, active, eager }) {
       alt={slide.imageAlt}
       width={slide.id === "emalla" || slide.id === "aloe-tattoo" ? 1600 : 1400}
       height={slide.id === "emalla" ? 617 : slide.id === "aloe-tattoo" ? 616 : 540}
-      className="block h-full w-full object-contain"
+      className="block h-full w-full object-cover object-center sm:object-contain"
       loading={eager ? "eager" : "lazy"}
       decoding="async"
       draggable={false}
@@ -120,7 +122,8 @@ export default function HeroCarousel() {
       onKeyDown={handleKeyDown}
     >
       <div className="mx-auto max-w-6xl px-3 sm:px-6 lg:max-w-none lg:px-0">
-        <div className="relative aspect-[1600/617] w-full overflow-hidden rounded-lg bg-brand-black shadow-[0_8px_28px_rgba(5,5,5,0.12)] sm:rounded-xl lg:rounded-none lg:shadow-none">
+        <div className="relative aspect-[1600/617] w-full">
+          <div className="absolute -inset-x-3 -inset-y-3 overflow-hidden rounded-none bg-brand-black shadow-none sm:inset-0 sm:rounded-xl sm:shadow-[0_8px_28px_rgba(5,5,5,0.12)] lg:rounded-none lg:shadow-none">
           <motion.div
             className="flex h-full will-change-transform"
             animate={{ x: `-${index * 100}%` }}
@@ -192,6 +195,7 @@ export default function HeroCarousel() {
                 ].join(" ")}
               />
             ))}
+          </div>
           </div>
         </div>
       </div>

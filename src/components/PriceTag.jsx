@@ -83,12 +83,20 @@ export default function PriceTag({ quote, layout = "card", showUnit = true }) {
     );
   }
 
-  const cardShowsNetPrice = layout === "card" && !quote.priceIncludesVat;
+  const taxUnspecified = quote.taxStatus === "unspecified";
+  const cardShowsNetPrice =
+    layout === "card" && !quote.priceIncludesVat && !taxUnspecified;
   const primary = amounts(
     quote,
-    cardShowsNetPrice || quote.priceIncludesVat ? "stored" : "withVat",
+    taxUnspecified || cardShowsNetPrice || quote.priceIncludesVat
+      ? "stored"
+      : "withVat",
   );
-  const taxLabel = cardShowsNetPrice ? "sin IVA" : "IVA incluido";
+  const taxLabel = taxUnspecified
+    ? "IVA no especificado"
+    : cardShowsNetPrice
+      ? "sin IVA"
+      : "IVA incluido";
   const finalClass =
     layout === "modal"
       ? "font-sans text-2xl font-semibold leading-none text-brand-black"
@@ -121,7 +129,7 @@ export default function PriceTag({ quote, layout = "card", showUnit = true }) {
       <p className="font-sans text-sm leading-snug text-brand-muted">
         {taxLine(quote, showUnit, taxLabel)}
       </p>
-      {layout === "modal" && !quote.priceIncludesVat ? (
+      {layout === "modal" && !quote.priceIncludesVat && !taxUnspecified ? (
         <p className="font-sans text-sm leading-snug text-brand-muted">
           <span className="whitespace-nowrap">
             {formatPrice(quote.final, quote.currency)}

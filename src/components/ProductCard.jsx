@@ -6,6 +6,7 @@ import { useOrder } from "../context/orderState.js";
 import { getProductPriceQuote, resolveCampaign } from "../utils/campaignPricing.js";
 import { catalogCtaPrimary } from "../utils/catalogCta.js";
 import { publicAssetUrl } from "../utils/publicAsset.js";
+import ProductImagePlaceholder from "./ProductImagePlaceholder.jsx";
 
 /**
  * @param {{
@@ -31,6 +32,8 @@ export default function ProductCard({
   const addsToOrder = primaryAction === "add-to-order";
   const hasVariants = Boolean(product.variants?.length);
   const unavailable = !product.active;
+  const image = product.imageSquare || product.image;
+  const hasImage = typeof image === "string" && image.trim() !== "";
 
   function openDetail() {
     onOpenDetail?.(product);
@@ -59,14 +62,18 @@ export default function ProductCard({
           </span>
         ) : null}
         <div className="flex h-full min-h-0 w-full items-center justify-center p-3 sm:p-4 md:p-5">
-          <img
-            src={publicAssetUrl(product.imageSquare ?? product.image)}
-            alt={product.alt}
-            loading="lazy"
-            draggable={false}
-            onDragStart={(event) => event.preventDefault()}
-            className={`max-h-full w-full max-w-full object-contain object-center ${isCarousel ? "select-none" : ""}`}
-          />
+          {hasImage ? (
+            <img
+              src={publicAssetUrl(image)}
+              alt={product.alt}
+              loading="lazy"
+              draggable={false}
+              onDragStart={(event) => event.preventDefault()}
+              className={`max-h-full w-full max-w-full object-contain object-center ${isCarousel ? "select-none" : ""}`}
+            />
+          ) : (
+            <ProductImagePlaceholder />
+          )}
         </div>
       </button>
       <div className="flex min-w-0 flex-1 flex-col gap-2 p-4">

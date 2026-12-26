@@ -223,6 +223,7 @@ export function formatDiscountLabel(percent) {
  *   currency: string
  *   unit: string
  *   priceIncludesVat: boolean
+ *   taxStatus: "included" | "excluded" | "unspecified"
  *   campaign: import("../data/campaigns.js").Campaign | null
  * }} PriceQuote
  */
@@ -235,6 +236,12 @@ export function formatDiscountLabel(percent) {
  */
 export function getProductPriceQuote(product, campaign, options = {}) {
   const priceIncludesVat = Boolean(product?.priceIncludesVat);
+  const taxStatus =
+    product?.taxStatus === "unspecified"
+      ? "unspecified"
+      : priceIncludesVat
+        ? "included"
+        : "excluded";
   const currency = product?.currency ?? "EUR";
   const unit = product?.unit ?? "";
   const percent =
@@ -272,6 +279,7 @@ export function getProductPriceQuote(product, campaign, options = {}) {
       currency,
       unit,
       priceIncludesVat,
+      taxStatus,
       campaign: null,
     };
   }
@@ -291,6 +299,7 @@ export function getProductPriceQuote(product, campaign, options = {}) {
     currency,
     unit,
     priceIncludesVat,
+    taxStatus,
     campaign: hasDiscount ? campaign : null,
   };
 }

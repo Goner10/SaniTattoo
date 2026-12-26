@@ -75,6 +75,56 @@ function CatalogNeedleLineFilter({
   );
 }
 
+/**
+ * @param {{
+ *   brandName: string
+ *   rangeId: string
+ *   onRangeChange: (rangeId: string) => void
+ *   needleRanges: { id: string; label: string }[]
+ * }} props
+ */
+function CatalogNeedleRangeFilter({
+  brandName,
+  rangeId,
+  onRangeChange,
+  needleRanges,
+}) {
+  const options = [{ id: "all", label: "Todas" }, ...needleRanges];
+
+  return (
+    <div className="mb-6">
+      <p className="mb-2 text-xs font-bold uppercase tracking-wide text-brand-muted">
+        Gama
+      </p>
+      <div
+        className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:thin]"
+        role="group"
+        aria-label={`Filtrar por gama ${brandName}`}
+      >
+        {options.map((range) => (
+          <button
+            key={range.id}
+            type="button"
+            onClick={() => onRangeChange(range.id)}
+            className={[
+              lineChipBase,
+              rangeId === range.id ? filterBtnActive : filterBtnIdle,
+            ].join(" ")}
+            aria-pressed={rangeId === range.id}
+          >
+            {range.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function getNeedleRanges(needleLines, lineId) {
+  if (lineId === "all") return [];
+  return needleLines.find((line) => line.id === lineId)?.ranges ?? [];
+}
+
 function CatalogBrandBanner({ brandId }) {
   const brand = getBrandById(brandId);
   if (!brand || brandId === "all") return null;
@@ -95,6 +145,7 @@ export default function Catalog() {
   const [categoryId, setCategoryId] = useState("all");
   const [brandId, setBrandId] = useState("all");
   const [lineId, setLineId] = useState("all");
+  const [rangeId, setRangeId] = useState("all");
   const [selected, setSelected] = useState(null);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
@@ -132,8 +183,18 @@ export default function Catalog() {
 
   const selectedBrandNeedleLines = selectedBrand?.needleLines ?? [];
   const hasNeedleLines = selectedBrandNeedleLines.length > 0;
+  const selectedLineNeedleRanges = getNeedleRanges(
+    selectedBrandNeedleLines,
+    lineId,
+  );
+  const hasNeedleRanges = selectedLineNeedleRanges.length > 1;
 
-  const syncCatalogSearchParams = (nextBrand, nextLine, needleLines = []) => {
+  const syncCatalogSearchParams = (
+    nextBrand,
+    nextLine,
+    nextRange,
+    needleLines = [],
+  ) => {
     const params = new URLSearchParams(searchParams);
     if (nextBrand !== "all") params.set("brand", nextBrand);
     else params.delete("brand");
@@ -148,6 +209,18 @@ export default function Catalog() {
     } else {
       params.delete("line");
     }
+
+    const validRanges = getNeedleRanges(needleLines, nextLine);
+    const validRangeIds = new Set(validRanges.map((range) => range.id));
+    if (
+      validRanges.length > 1 &&
+      nextRange !== "all" &&
+      validRangeIds.has(nextRange)
+    ) {
+      params.set("range", nextRange);
+    } else {
+      params.delete("range");
+    }
     setSearchParams(params, { replace: true });
   };
 
@@ -158,10 +231,24 @@ export default function Catalog() {
       nextBrand !== "all" && lineId !== "all" && validLineIds.has(lineId)
         ? lineId
         : "all";
+    const nextNeedleRanges = getNeedleRanges(brand?.needleLines ?? [], nextLine);
+    const validRangeIds = new Set(nextNeedleRanges.map((range) => range.id));
+    const nextRange =
+      nextNeedleRanges.length > 1 &&
+      rangeId !== "all" &&
+      validRangeIds.has(rangeId)
+        ? rangeId
+        : "all";
 
     setBrandId(nextBrand);
     setLineId(nextLine);
-    syncCatalogSearchParams(nextBrand, nextLine, brand?.needleLines ?? []);
+    setRangeId(nextRange);
+    syncCatalogSearchParams(
+      nextBrand,
+      nextLine,
+      nextRange,
+      brand?.needleLines ?? [],
+    );
     setMobileFiltersOpen(false);
     scrollToResults();
   };
@@ -173,8 +260,33 @@ export default function Catalog() {
   };
 
   const applyLine = (nextLine) => {
+    const nextNeedleRanges = getNeedleRanges(selectedBrandNeedleLines, nextLine);
+    const validRangeIds = new Set(nextNeedleRanges.map((range) => range.id));
+    const nextRange =
+      nextNeedleRanges.length > 1 &&
+      rangeId !== "all" &&
+      validRangeIds.has(rangeId)
+        ? rangeId
+        : "all";
     setLineId(nextLine);
-    syncCatalogSearchParams(brandId, nextLine, selectedBrandNeedleLines);
+    setRangeId(nextRange);
+    syncCatalogSearchParams(
+      brandId,
+      nextLine,
+      nextRange,
+      selectedBrandNeedleLines,
+    );
+    scrollToResults();
+  };
+
+  const applyRange = (nextRange) => {
+    setRangeId(nextRange);
+    syncCatalogSearchParams(
+      brandId,
+      lineId,
+      nextRange,
+      selectedBrandNeedleLines,
+    );
     scrollToResults();
   };
 
@@ -188,16 +300,23 @@ export default function Catalog() {
     const validLineIds = new Set((brand?.needleLines ?? []).map((line) => line.id));
     const lineParam = searchParams.get("line");
 
-    if (lineParam && validLineIds.has(lineParam)) {
-      setLineId(lineParam);
-    } else {
-      setLineId("all");
-    }
+    const resolvedLine =
+      lineParam && validLineIds.has(lineParam) ? lineParam : "all";
+    setLineId(resolvedLine);
+
+    const validRanges = getNeedleRanges(brand?.needleLines ?? [], resolvedLine);
+    const validRangeIds = new Set(validRanges.map((range) => range.id));
+    const rangeParam = searchParams.get("range");
+    setRangeId(
+      validRanges.length > 1 && rangeParam && validRangeIds.has(rangeParam)
+        ? rangeParam
+        : "all",
+    );
   }, [searchParams, catalogBrandIds]);
 
   useEffect(() => {
     setVisibleCount(PAGE_SIZE);
-  }, [query, categoryId, brandId, lineId]);
+  }, [query, categoryId, brandId, lineId, rangeId]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -211,11 +330,25 @@ export default function Catalog() {
       ) {
         return false;
       }
+      if (
+        hasNeedleRanges &&
+        rangeId !== "all" &&
+        p.needleRange !== rangeId
+      ) {
+        return false;
+      }
       if (!q) return true;
       const haystack = [
+        p.sku,
         p.name,
         p.shortDescription,
         p.description,
+        p.configuration,
+        p.needleRangeLabel,
+        ...(p.variants ?? []).flatMap((variant) => [
+          variant.label,
+          variant.sku,
+        ]),
         ...(p.tags ?? []),
         getBrandById(p.brand)?.name ?? "",
       ]
@@ -223,22 +356,41 @@ export default function Catalog() {
         .toLowerCase();
       return haystack.includes(q);
     });
-  }, [catalogProducts, query, categoryId, brandId, lineId, hasNeedleLines]);
+  }, [
+    catalogProducts,
+    query,
+    categoryId,
+    brandId,
+    lineId,
+    rangeId,
+    hasNeedleLines,
+    hasNeedleRanges,
+  ]);
 
   const hasFilters =
     categoryId !== "all" ||
     brandId !== "all" ||
     query.trim() !== "" ||
-    (hasNeedleLines && lineId !== "all");
+    (hasNeedleLines && lineId !== "all") ||
+    (hasNeedleRanges && rangeId !== "all");
 
   const activeFilterCount = useMemo(() => {
     let count = 0;
     if (categoryId !== "all") count += 1;
     if (brandId !== "all") count += 1;
     if (hasNeedleLines && lineId !== "all") count += 1;
+    if (hasNeedleRanges && rangeId !== "all") count += 1;
     if (query.trim() !== "") count += 1;
     return count;
-  }, [categoryId, brandId, hasNeedleLines, lineId, query]);
+  }, [
+    categoryId,
+    brandId,
+    hasNeedleLines,
+    lineId,
+    hasNeedleRanges,
+    rangeId,
+    query,
+  ]);
 
   const count = filtered.length;
   const shown = Math.min(visibleCount, count);
@@ -256,6 +408,7 @@ export default function Catalog() {
     setCategoryId("all");
     setBrandId("all");
     setLineId("all");
+    setRangeId("all");
     setSearchParams({}, { replace: true });
     setMobileFiltersOpen(false);
     scrollToResults();
@@ -438,6 +591,15 @@ export default function Catalog() {
                 lineId={lineId}
                 onLineChange={applyLine}
                 needleLines={selectedBrandNeedleLines}
+              />
+            ) : null}
+
+            {hasNeedleRanges ? (
+              <CatalogNeedleRangeFilter
+                brandName={selectedBrand?.name ?? ""}
+                rangeId={rangeId}
+                onRangeChange={applyRange}
+                needleRanges={selectedLineNeedleRanges}
               />
             ) : null}
 

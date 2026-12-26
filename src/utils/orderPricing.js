@@ -41,7 +41,11 @@ export function resolveOrderSummary(lines, catalog, activeCampaigns) {
       variant: variant ?? undefined,
     });
     const unitNetCents = quote.hasPrice
-      ? toCents(getNetPrice(quote.final, netOptions(product)))
+      ? toCents(
+          quote.taxStatus === "unspecified"
+            ? quote.final
+            : getNetPrice(quote.final, netOptions(product)),
+        )
       : null;
     const subtotalNetCents = unitNetCents == null ? null : unitNetCents * line.quantity;
 
@@ -55,6 +59,7 @@ export function resolveOrderSummary(lines, catalog, activeCampaigns) {
       alt: product.alt,
       currency: product.currency || "EUR",
       quantity: line.quantity,
+      taxStatus: quote.taxStatus,
       unitNetCents,
       subtotalNetCents,
     });
@@ -65,11 +70,16 @@ export function resolveOrderSummary(lines, catalog, activeCampaigns) {
     (sum, line) => sum + (line.subtotalNetCents ?? 0),
     0,
   );
+  const unspecifiedTaxCount = resolved.filter(
+    (line) => line.taxStatus === "unspecified",
+  ).length;
 
   return {
     lines: resolved,
     knownTotalCents: unpricedCount === resolved.length ? null : knownTotalCents,
     unpricedCount,
+    unspecifiedTaxCount,
+    hasUnspecifiedTax: unspecifiedTaxCount > 0,
     currency: resolved.find((line) => line.currency)?.currency ?? "EUR",
     fingerprint: orderFingerprint(resolved, unpricedCount),
   };

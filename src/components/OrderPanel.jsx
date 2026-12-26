@@ -16,6 +16,7 @@ import { publicAssetUrl } from "../utils/publicAsset.js";
 import { useDialogBehavior } from "../utils/useDialogBehavior.js";
 import { scrollToTop } from "./ScrollToTop.jsx";
 import QuantityControl from "./QuantityControl.jsx";
+import ProductImagePlaceholder from "./ProductImagePlaceholder.jsx";
 
 const whatsappActionClass =
   "inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md bg-[#25D366] px-4 py-2.5 text-sm font-bold text-white transition-colors duration-200 hover:bg-[#1DA851] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366] motion-reduce:transition-none";
@@ -160,8 +161,11 @@ function OrderDialog() {
     if (!opened) setManualUrl(share.chatUrl);
   }
 
-  const totalLabel =
-    summary.unpricedCount > 0 ? "Subtotal conocido sin IVA" : "Total sin IVA";
+  const totalLabel = summary.hasUnspecifiedTax
+    ? "Subtotal según catálogo"
+    : summary.unpricedCount > 0
+      ? "Subtotal conocido sin IVA"
+      : "Total sin IVA";
   const totalValue =
     summary.knownTotalCents == null
       ? "Pendiente de valorar"
@@ -286,13 +290,20 @@ function OrderDialog() {
                       className="border-b border-brand-border pb-4 last:border-b-0"
                     >
                       <div className="flex gap-3">
-                        <img
-                          src={publicAssetUrl(line.image)}
-                          alt=""
-                          width={64}
-                          height={64}
-                          className="h-16 w-16 shrink-0 rounded-md bg-[#f1f1f1] object-contain p-1"
-                        />
+                        {line.image ? (
+                          <img
+                            src={publicAssetUrl(line.image)}
+                            alt=""
+                            width={64}
+                            height={64}
+                            className="h-16 w-16 shrink-0 rounded-md bg-[#f1f1f1] object-contain p-1"
+                          />
+                        ) : (
+                          <ProductImagePlaceholder
+                            compact
+                            className="h-16 w-16 shrink-0 rounded-md ring-1 ring-inset ring-brand-border"
+                          />
+                        )}
                         <div className="min-w-0 flex-1">
                           <div className="flex items-start justify-between gap-2">
                             <div className="min-w-0">
@@ -318,7 +329,11 @@ function OrderDialog() {
                             ) : (
                               <>
                                 {formatCents(line.unitNetCents, line.currency)}{" "}
-                                <span className="text-brand-muted">sin IVA</span>
+                                <span className="text-brand-muted">
+                                  {line.taxStatus === "unspecified"
+                                    ? "IVA no especificado"
+                                    : "sin IVA"}
+                                </span>
                               </>
                             )}
                           </p>

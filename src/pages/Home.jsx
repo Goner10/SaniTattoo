@@ -61,7 +61,6 @@ export default function Home() {
         eyebrow="Recién llegados"
         title="Productos nuevos"
         subtitle="Descubre las últimas incorporaciones al catálogo profesional de SanitattooSupply."
-        ctaLabel="Ver catálogo completo"
         ariaLabel="Productos nuevos"
       />
 
@@ -75,8 +74,6 @@ export default function Home() {
           featuredCampaign?.copy.featuredSubtitle ??
           "Selección de productos diseñados para acompañar cada sesión con precisión, comodidad y confianza."
         }
-        ctaLabel={featuredCampaign?.copy.featuredCtaLabel ?? "Ver catálogo completo"}
-        ctaTo={featuredCampaign?.copy.featuredCtaTo ?? "/catalogo"}
         ariaLabel="Productos destacados"
       />
 

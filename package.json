@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "test": "node --test src/utils/orderList.test.js src/utils/orderStorage.test.js src/utils/orderPricing.test.js src/utils/orderMessage.test.js",
+    "test": "node --test src/utils/orderList.test.js src/utils/orderStorage.test.js src/utils/orderPricing.test.js src/utils/orderMessage.test.js src/data/emallaCatalog.test.js",
     "preview": "vite preview"
   },
   "dependencies": {

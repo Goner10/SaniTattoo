@@ -7,7 +7,11 @@
  *   banner: string | null
  *   banners?: BrandBannerSources | null
  *   description: string
- *   needleLines?: { id: string; label: string }[]
+ *   needleLines?: {
+ *     id: string
+ *     label: string
+ *     ranges?: { id: string; label: string }[]
+ *   }[]
  * }} Brand */
 
 /** @type {Brand[]} */
@@ -59,6 +63,45 @@ export const brands = [
       { id: "rs", label: "RS" },
       { id: "m", label: "Magnum M" },
       { id: "cm", label: "Magnum Curva CM" },
+    ],
+  },
+  {
+    id: "emalla",
+    name: "Emalla",
+    logo: null,
+    banner: null,
+    description: "Cartuchos de agujas EMALLA para tatuaje profesional.",
+    needleLines: [
+      {
+        id: "rl",
+        label: "RL",
+        ranges: [
+          { id: "eliot", label: "Eliot" },
+          { id: "eliot-micro-pmu", label: "Eliot Micro PMU" },
+          { id: "special-stipple-shader", label: "Special Stipple Shader" },
+        ],
+      },
+      {
+        id: "rs",
+        label: "RS",
+        ranges: [{ id: "eliot", label: "Eliot" }],
+      },
+      {
+        id: "m",
+        label: "Magnum M",
+        ranges: [
+          { id: "eliot", label: "Eliot" },
+          { id: "super-magnum", label: "Super Magnum" },
+        ],
+      },
+      {
+        id: "cm",
+        label: "Magnum Curva CM",
+        ranges: [
+          { id: "eliot", label: "Eliot" },
+          { id: "super-curved-magnum", label: "Super Curved Magnum" },
+        ],
+      },
     ],
   },
   {

@@ -10,6 +10,7 @@ import { lockBodyScroll } from "../utils/bodyScrollLock.js";
 import { MAX_LINE_QUANTITY } from "../utils/orderList.js";
 import { publicAssetUrl } from "../utils/publicAsset.js";
 import { getVariantChoiceCopy, listVariantIdentities } from "../utils/variantIdentity.js";
+import ProductImagePlaceholder from "./ProductImagePlaceholder.jsx";
 
 export default function ProductModal({ product, onClose }) {
   const { activeCampaigns } = useCampaignState();
@@ -26,7 +27,7 @@ export default function ProductModal({ product, onClose }) {
 
   useEffect(() => {
     if (!product) return;
-    const urls = product.gallery;
+    const urls = product.gallery?.filter(Boolean);
     queueMicrotask(() => {
       setLightboxOpen(false);
       setSelectedVariantLabel(null);
@@ -38,7 +39,7 @@ export default function ProductModal({ product, onClose }) {
       if (Array.isArray(urls) && urls.length > 1) {
         setSelectedImage(urls[0]);
       } else {
-        setSelectedImage(product.image);
+        setSelectedImage(product.image || "");
       }
     });
   }, [product]);
@@ -69,12 +70,11 @@ export default function ProductModal({ product, onClose }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [product, onClose, lightboxOpen]);
 
-  const useGallery =
-    product &&
-    Array.isArray(product.gallery) &&
-    product.gallery.length > 1;
+  const gallery = product?.gallery?.filter(Boolean) ?? [];
+  const useGallery = gallery.length > 1;
 
   const mainSrc = useGallery ? selectedImage || product.image : product?.image;
+  const hasImage = typeof mainSrc === "string" && mainSrc.trim() !== "";
 
   const mainImageAlt = useGallery
     ? `${product?.alt} — vista seleccionada`
@@ -83,7 +83,13 @@ export default function ProductModal({ product, onClose }) {
   const hasVariants = Boolean(product?.variants?.length);
   const identities = hasVariants ? listVariantIdentities(product) : [];
   const selectedVariant = identities.find((variant) => variant.label === selectedVariantLabel) ?? null;
-  const choice = getVariantChoiceCopy(product?.variants);
+  const choice =
+    product?.category === "agujas"
+      ? {
+          action: "Elegir referencia",
+          prompt: "Elige una referencia para añadirla al pedido.",
+        }
+      : getVariantChoiceCopy(product?.variants);
   const campaign = product ? resolveCampaign(product, activeCampaigns) : null;
   const quote = product
     ? getProductPriceQuote(product, campaign, { variant: selectedVariant })
@@ -166,30 +172,34 @@ export default function ProductModal({ product, onClose }) {
             <div className="min-h-0 flex-1 overflow-y-auto">
               <div className="relative w-full shrink-0 overflow-hidden bg-[#f1f1f1] ring-1 ring-inset ring-black/[0.04]">
                 <div className="aspect-[4/3] w-full shrink-0 max-h-[min(40dvh,26.25rem)] [@media(max-height:720px)]:max-h-[min(30dvh,13rem)] xl:[@media(max-height:800px)]:!aspect-auto xl:[@media(max-height:800px)]:!h-[min(24rem,calc(100dvh-15.5rem))] xl:[@media(max-height:800px)]:!max-h-none xl:[@media(max-height:800px)]:!min-h-[min(24rem,calc(100dvh-15.5rem))]">
-                  <button
-                    type="button"
-                    onClick={() => setLightboxOpen(true)}
-                    className="group relative flex h-full min-h-0 w-full cursor-zoom-in items-center justify-center p-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red sm:p-6 lg:p-5 xl:p-6 2xl:p-8 [@media(max-height:760px)]:p-3"
-                    aria-label="Ampliar imagen del producto"
-                  >
+                  {hasImage ? (
+                    <button
+                      type="button"
+                      onClick={() => setLightboxOpen(true)}
+                      className="group relative flex h-full min-h-0 w-full cursor-zoom-in items-center justify-center p-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red sm:p-6 lg:p-5 xl:p-6 2xl:p-8 [@media(max-height:760px)]:p-3"
+                      aria-label="Ampliar imagen del producto"
+                    >
                     {product.badge ? (
                       <span className="pointer-events-none absolute left-3 top-3 z-10 rounded-full bg-brand-red px-2.5 py-1 font-sans text-[0.625rem] font-bold uppercase tracking-[0.06em] text-brand-white shadow-[0_2px_8px_rgba(5,5,5,0.18)] sm:px-3 sm:py-1 sm:text-xs">
                         {product.badge}
                       </span>
                     ) : null}
-                    <img
-                      src={publicAssetUrl(mainSrc)}
-                      alt={mainImageAlt}
-                      className="h-full max-h-full w-full object-contain"
-                      draggable={false}
-                    />
+                      <img
+                        src={publicAssetUrl(mainSrc)}
+                        alt={mainImageAlt}
+                        className="h-full max-h-full w-full object-contain"
+                        draggable={false}
+                      />
                     <span
                       className="pointer-events-none absolute inset-x-0 bottom-3 mx-auto w-fit rounded-md bg-brand-black/70 px-3 py-1.5 text-xs font-medium text-brand-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 sm:bottom-4 lg:bottom-5"
                       aria-hidden
                     >
                       Ampliar imagen
                     </span>
-                  </button>
+                    </button>
+                  ) : (
+                    <ProductImagePlaceholder />
+                  )}
                 </div>
                 {useGallery ? (
                   <div
@@ -197,7 +207,7 @@ export default function ProductModal({ product, onClose }) {
                     role="tablist"
                     aria-label="Miniaturas de la galería"
                   >
-                    {product.gallery.map((src, i) => (
+                    {gallery.map((src, i) => (
                       <button
                         key={src}
                         type="button"
@@ -227,6 +237,40 @@ export default function ProductModal({ product, onClose }) {
                 ) : null}
               </div>
               <div className="space-y-4 p-4 sm:p-6">
+                {product.needleRangeLabel || product.configuration ? (
+                  <dl className="grid grid-cols-1 gap-3 rounded-lg border border-brand-border bg-brand-bg/60 p-3 text-sm sm:grid-cols-3">
+                    {product.needleRangeLabel ? (
+                      <div>
+                        <dt className="text-xs font-bold uppercase tracking-wide text-brand-muted">
+                          Gama
+                        </dt>
+                        <dd className="mt-1 font-medium text-brand-black">
+                          {product.needleRangeLabel}
+                        </dd>
+                      </div>
+                    ) : null}
+                    {product.configuration ? (
+                      <div>
+                        <dt className="text-xs font-bold uppercase tracking-wide text-brand-muted">
+                          Configuración
+                        </dt>
+                        <dd className="mt-1 font-medium text-brand-black">
+                          {product.configuration}
+                        </dd>
+                      </div>
+                    ) : null}
+                    {product.unit ? (
+                      <div>
+                        <dt className="text-xs font-bold uppercase tracking-wide text-brand-muted">
+                          Presentación
+                        </dt>
+                        <dd className="mt-1 font-medium text-brand-black">
+                          {product.unit}
+                        </dd>
+                      </div>
+                    ) : null}
+                  </dl>
+                ) : null}
                 {Array.isArray(product.description) ? (
                   <div className="space-y-3 text-sm font-normal leading-relaxed text-brand-black">
                     {product.description.map((paragraph) => (
@@ -248,10 +292,12 @@ export default function ProductModal({ product, onClose }) {
                 {hasVariants ? (
                   <div>
                     <p className="text-xs font-bold uppercase tracking-wide text-brand-muted">
-                      Formatos
+                      {product.category === "agujas" ? "Referencias" : "Formatos"}
                     </p>
                     <p className="mt-1 text-xs text-brand-muted">
-                      {product.priceIncludesVat
+                      {product.taxStatus === "unspecified"
+                        ? "El documento de origen no especifica el tratamiento del IVA."
+                        : product.priceIncludesVat
                         ? "Los precios por talla incluyen IVA."
                         : "Los formatos se muestran en base sin IVA."}
                     </p>
@@ -357,7 +403,7 @@ export default function ProductModal({ product, onClose }) {
             </div>
           </motion.div>
           <AnimatePresence>
-            {lightboxOpen ? (
+            {hasImage && lightboxOpen ? (
               <motion.div
                 role="dialog"
                 aria-modal="true"

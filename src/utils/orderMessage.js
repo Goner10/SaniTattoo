@@ -13,6 +13,11 @@ export const WHATSAPP_ORDER_URL_MAX_LENGTH = 1800;
  * @param {ReturnType<import("./orderPricing.js").resolveOrderSummary>} summary
  */
 export function buildOrderMessage(summary) {
+  const totalPrefix = summary.hasUnspecifiedTax
+    ? "Subtotal según catálogo"
+    : summary.unpricedCount > 0
+      ? "Subtotal conocido sin IVA"
+      : "Total sin IVA";
   const blocks = summary.lines.map((line) => {
     const variant = line.variantLabel ? ` — ${line.variantLabel}` : "";
     const title = `• ${line.quantity} × ${line.name}${variant}`;
@@ -27,22 +32,24 @@ export function buildOrderMessage(summary) {
   let totalLine;
   if (summary.lines.length === 0 || summary.unpricedCount === summary.lines.length) {
     totalLine = [
-      "*Subtotal conocido sin IVA:* pendiente de valorar",
+      `*${totalPrefix}:* pendiente de valorar`,
       `Líneas pendientes de valorar: ${summary.unpricedCount}`,
     ].join("\n");
   } else if (summary.unpricedCount > 0) {
     totalLine = [
-      `*Subtotal conocido sin IVA: ${formatCents(summary.knownTotalCents ?? 0, summary.currency)}*`,
+      `*${totalPrefix}: ${formatCents(summary.knownTotalCents ?? 0, summary.currency)}*`,
       `Líneas pendientes de valorar: ${summary.unpricedCount}`,
     ].join("\n");
   } else {
-    totalLine = `*Total sin IVA: ${formatCents(summary.knownTotalCents ?? 0, summary.currency)}*`;
+    totalLine = `*${totalPrefix}: ${formatCents(summary.knownTotalCents ?? 0, summary.currency)}*`;
   }
 
   return [
     "Hola, me gustaría solicitar este pedido:",
     "",
-    "*Precios sin IVA*",
+    summary.hasUnspecifiedTax
+      ? "*Precios según catálogo · IVA pendiente de confirmar*"
+      : "*Precios sin IVA*",
     "",
     blocks.join("\n\n"),
     "",

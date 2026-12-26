@@ -14,12 +14,17 @@
  *   category: string
  *   categoryLabel: string
  *   brand: string
+ *   needleLine?: string
+ *   needleRange?: string
+ *   needleRangeLabel?: string
+ *   configuration?: string
  *   price: number | null
  *   currency: string
  *   unit: string
  *   image: string
  *   imageSquare?: string
  *   alt: string
+ *   shortDescription?: string
  *   description: string | string[]
  *   tags: string[]
  *   featured: boolean
@@ -31,8 +36,308 @@
  *   badge?: string
  *   gallery?: string[]
  *   priceIncludesVat?: boolean
+ *   taxStatus?: "unspecified"
  * }} Product
  */
+
+const EMALLA_ELIOT_DESCRIPTION = [
+  "Las agujas de cartucho EMALLA ELIOT cuentan con una membrana suave y engrosada en su interior.",
+  "Tienen un rendimiento de tensión perfecto durante el tatuaje, mejor para delinear y sombrear incluso trabajos de líneas finas y difíciles que sorprenderán a todos los artistas profesionales.",
+];
+
+const EMALLA_MICRO_DESCRIPTION = [
+  "Las agujas de cartucho EMALLA Eliot Micro PMU están diseñadas con una membrana completa y agujas de acero inoxidable japonés importado de alta calidad, lo que garantiza su durabilidad y resistencia.",
+  "Carcasa de material PC de grado médico, más segura que el material PVC.",
+];
+
+const EMALLA_STIPPLE_DESCRIPTION = [
+  "Las agujas de cartucho EMALLA Eliot Stipple Shader están diseñadas especialmente con 3, 5 y 6 grupos de 3RL para sombreado de puntos.",
+  "Mejora la eficiencia del puntillismo.",
+];
+
+const EMALLA_SUPER_MAGNUM_DESCRIPTION = [
+  "Los cartuchos Super Magnum de Emalla se utilizan para sombrear, mezclar y colorear áreas grandes y estrechas.",
+  "Diseñados para tatuajes realmente grandes y algunas necesidades especiales.",
+];
+
+const EMALLA_SUPER_CURVED_DESCRIPTION = [
+  "Los cartuchos Super Curved Magnum se utilizan para sombrear, mezclar y colorear áreas grandes y estrechas.",
+  "Diseñados para tatuajes realmente grandes y algunas necesidades especiales.",
+];
+
+const eliotRound = {
+  image: "images/productos/emalla-eliot-round.png",
+  alt: "Caja EMALLA Eliot y cartucho azul de punta redonda",
+};
+const eliotMagnum = {
+  image: "images/productos/emalla-eliot-magnum.png",
+  alt: "Caja EMALLA Eliot y cartucho Magnum con agujas en línea",
+};
+const superMagnum = {
+  image: "images/productos/emalla-super-magnum.png",
+  alt: "Caja EMALLA Super Magnum junto a dos cartuchos de punta ancha",
+};
+const microPmu = "images/productos/emalla-micro-pmu.png";
+const stippleShader = "images/productos/emalla-stipple-shader.png";
+
+const emallaImages = {
+  rl: {
+    eliot: eliotRound,
+    "eliot-micro-pmu": {
+      image: microPmu,
+      alt: "Cartuchos EMALLA Eliot Micro PMU con cuerpo azul y base rosa",
+      gallery: [microPmu, "images/productos/emalla-micro-pmu-detalle.png"],
+    },
+    "special-stipple-shader": {
+      image: stippleShader,
+      alt: "Agujas agrupadas para puntillismo en cartuchos EMALLA Special Stipple Shader",
+      gallery: [stippleShader, "images/productos/emalla-stipple-shader-detalle.png"],
+    },
+  },
+  rs: { eliot: eliotRound },
+  m: { eliot: eliotMagnum, "super-magnum": superMagnum },
+  cm: { eliot: eliotMagnum, "super-curved-magnum": superMagnum },
+};
+
+function createEmallaProduct({
+  id,
+  sku,
+  name,
+  line,
+  range,
+  rangeLabel,
+  configuration,
+  price,
+  description,
+  references,
+  unitCount = 20,
+}) {
+  const normalizedReferences = references.map((reference) =>
+    typeof reference === "string"
+      ? { code: reference, label: reference }
+      : reference,
+  );
+
+  return {
+    id,
+    sku,
+    name,
+    slug: id,
+    category: "agujas",
+    categoryLabel: "Agujas",
+    brand: "emalla",
+    needleLine: line,
+    needleRange: range,
+    needleRangeLabel: rangeLabel,
+    configuration,
+    price,
+    currency: "EUR",
+    unit: `Caja de ${unitCount} unidades`,
+    ...emallaImages[line][range],
+    shortDescription: `${rangeLabel} · ${configuration} · Caja de ${unitCount} unidades.`,
+    description: [...description, `${unitCount} unidades por caja.`],
+    tags: [
+      "agujas",
+      "tatuaje",
+      "emalla",
+      line,
+      rangeLabel,
+    ],
+    variants: normalizedReferences.map((reference) => ({
+      id: reference.code.toLowerCase(),
+      label: reference.label,
+      price,
+      sku: `SAN-EMALLA-${reference.code}`,
+    })),
+    featured: false,
+    offer: false,
+    active: true,
+    taxStatus: "unspecified",
+  };
+}
+
+const emallaProducts = [
+  ...[
+    ["1RL", 21, ["1001RL", "1201RL"]],
+    ["3RL", 21, ["0603RL", "1003RL", "1203RL"]],
+    ["5RL", 21, ["0805RL", "1005RL", "12005RL"]],
+    ["7RL", 23.45, ["0807RL", "1007RL", "1207RL"]],
+    ["9RL", 23.45, ["0809RL", "1009RL", "1209RL"]],
+    ["11RL", 26.75, ["1011RL", "1211RL"]],
+    ["14RL", 26.75, ["1214RL"]],
+    ["18RL", 28.51, ["1018RL"]],
+  ].map(([configuration, price, references]) =>
+    createEmallaProduct({
+      id: `emalla-eliot-rl-${configuration.toLowerCase()}`,
+      sku: `SAN-EMALLA-ELIOT-RL-${configuration}`,
+      name: `Aguja EMALLA Eliot ${configuration}`,
+      line: "rl",
+      range: "eliot",
+      rangeLabel: "Eliot",
+      configuration,
+      price,
+      description: EMALLA_ELIOT_DESCRIPTION,
+      references,
+    }),
+  ),
+  ...[
+    ["1RL", 22.56, ["0401RLMT", "0601RLMT", "0801RLMT", "1001RLLT", "1201RLLT"]],
+    ["3RL", 22.56, ["0403RLLT", "0603RLLT", "0803RLLT", "1003RLLT"]],
+  ].map(([configuration, price, references]) =>
+    createEmallaProduct({
+      id: `emalla-eliot-micro-pmu-rl-${configuration.toLowerCase()}`,
+      sku: `SAN-EMALLA-MICRO-PMU-RL-${configuration}`,
+      name: `Aguja EMALLA Eliot Micro PMU ${configuration}`,
+      line: "rl",
+      range: "eliot-micro-pmu",
+      rangeLabel: "Eliot Micro PMU",
+      configuration,
+      price,
+      description: EMALLA_MICRO_DESCRIPTION,
+      references,
+    }),
+  ),
+  ...[
+    ["3 grupos de 3RL", "3X3RL", 32, "1003RLLX3"],
+    ["5 grupos de 3RL", "5X3RL", 37, "0803RLLX5"],
+    ["6 grupos de 3RL", "6X3RL", 39, "1003RLLX6"],
+  ].map(([configuration, skuConfiguration, price, reference]) =>
+    createEmallaProduct({
+      id: `emalla-special-stipple-shader-${skuConfiguration.toLowerCase()}`,
+      sku: `SAN-EMALLA-STIPPLE-${skuConfiguration}`,
+      name: `Aguja EMALLA Special Stipple Shader ${configuration}`,
+      line: "rl",
+      range: "special-stipple-shader",
+      rangeLabel: "Special Stipple Shader",
+      configuration,
+      price,
+      description: EMALLA_STIPPLE_DESCRIPTION,
+      references: [reference],
+    }),
+  ),
+  ...[
+    ["3RS", 21.07, ["1203RS"]],
+    ["5RS", 21.07, ["1005RS", "1205RS"]],
+    ["7RS", 23.55, ["1007RS", "1207RS"]],
+    ["9RS", 23.55, ["1009RS", "1209RS"]],
+    ["11RS", 26.86, ["1211RS"]],
+    ["14RS", 26.86, ["1014RS", "1214RS"]],
+  ].map(([configuration, price, references]) =>
+    createEmallaProduct({
+      id: `emalla-eliot-rs-${configuration.toLowerCase()}`,
+      sku: `SAN-EMALLA-ELIOT-RS-${configuration}`,
+      name: `Aguja EMALLA Eliot ${configuration}`,
+      line: "rs",
+      range: "eliot",
+      rangeLabel: "Eliot",
+      configuration,
+      price,
+      description: EMALLA_ELIOT_DESCRIPTION,
+      references,
+    }),
+  ),
+  ...[
+    ["5M", 23.96, ["1005M", "1205M"]],
+    ["7M", 23.55, ["1007M", "1207M"]],
+    ["9M", 23.55, ["1009M", "1209M"]],
+    ["11M", 26.78, ["1011M", "1211M"]],
+    ["13M", 26.78, ["1013M", "1213M"]],
+    ["15M", 26.78, ["1015M", "1215M"]],
+    ["19M", 28.92, ["1019M", "1219M"]],
+    ["23M", 30.5, ["1023M", "1223M"]],
+    ["27M", 30.57, ["1027M"]],
+  ].map(([configuration, price, references]) =>
+    createEmallaProduct({
+      id: `emalla-eliot-m-${configuration.toLowerCase()}`,
+      sku: `SAN-EMALLA-ELIOT-M-${configuration}`,
+      name: `Aguja EMALLA Eliot ${configuration}`,
+      line: "m",
+      range: "eliot",
+      rangeLabel: "Eliot",
+      configuration,
+      price,
+      description: EMALLA_ELIOT_DESCRIPTION,
+      references,
+    }),
+  ),
+  createEmallaProduct({
+    id: "emalla-super-magnum-35mg-long-taper",
+    sku: "SAN-EMALLA-SUPER-MAGNUM-35MG-LT",
+    name: "Cartucho EMALLA Super Magnum 35MG Long Taper",
+    line: "m",
+    range: "super-magnum",
+    rangeLabel: "Super Magnum",
+    configuration: "35MG · Long Taper",
+    price: 24,
+    description: EMALLA_SUPER_MAGNUM_DESCRIPTION,
+    references: [{ code: "1235MG", label: "1235MG · Long Taper" }],
+    unitCount: 10,
+  }),
+  createEmallaProduct({
+    id: "emalla-super-magnum-45mg-long-taper",
+    sku: "SAN-EMALLA-SUPER-MAGNUM-45MG-LT",
+    name: "Cartucho EMALLA Super Magnum 45MG Long Taper",
+    line: "m",
+    range: "super-magnum",
+    rangeLabel: "Super Magnum",
+    configuration: "45MG · Long Taper",
+    price: 27,
+    description: EMALLA_SUPER_MAGNUM_DESCRIPTION,
+    references: [{ code: "1245MG", label: "1245MG · Long Taper" }],
+    unitCount: 10,
+  }),
+  ...[
+    ["5CM", 23.47, ["1005CM", "1205CM"]],
+    ["7CM", 23.47, ["1007CM", "1207CM"]],
+    ["9CM", 23.47, ["1009CM", "1209CM"]],
+    ["11CM", 26.86, ["1011CM", "1211CM"]],
+    ["13CM", 26.86, ["1013CM", "1213CM"]],
+    ["15CM", 26.86, ["1015CM", "1215CM"]],
+    ["17CM", 28.92, ["1017CM"]],
+    ["19CM", 30.12, ["1019CM", "1219CM"]],
+    ["23CM", 30.12, ["1023CM", "1223CM"]],
+    ["27CM", 30.12, ["1027CM"]],
+  ].map(([configuration, price, references]) =>
+    createEmallaProduct({
+      id: `emalla-eliot-cm-${configuration.toLowerCase()}`,
+      sku: `SAN-EMALLA-ELIOT-CM-${configuration}`,
+      name: `Aguja EMALLA Eliot ${configuration}`,
+      line: "cm",
+      range: "eliot",
+      rangeLabel: "Eliot",
+      configuration,
+      price,
+      description: EMALLA_ELIOT_DESCRIPTION,
+      references,
+    }),
+  ),
+  createEmallaProduct({
+    id: "emalla-super-curved-magnum-41cm-long-taper",
+    sku: "SAN-EMALLA-SUPER-CURVED-41CM-LT",
+    name: "Cartucho EMALLA Super Curved Magnum 41CM Long Taper",
+    line: "cm",
+    range: "super-curved-magnum",
+    rangeLabel: "Super Curved Magnum",
+    configuration: "41CM · Long Taper",
+    price: 26,
+    description: EMALLA_SUPER_CURVED_DESCRIPTION,
+    references: [{ code: "1041CM", label: "1041CM · Long Taper" }],
+    unitCount: 10,
+  }),
+  createEmallaProduct({
+    id: "emalla-super-curved-magnum-49cm-medium-taper",
+    sku: "SAN-EMALLA-SUPER-CURVED-49CM-MT",
+    name: "Cartucho EMALLA Super Curved Magnum 49CM Medium Taper",
+    line: "cm",
+    range: "super-curved-magnum",
+    rangeLabel: "Super Curved Magnum",
+    configuration: "49CM · Medium Taper",
+    price: 28,
+    description: EMALLA_SUPER_CURVED_DESCRIPTION,
+    references: [{ code: "1049CM", label: "1049CM · Medium Taper" }],
+    unitCount: 10,
+  }),
+];
 
 /** @type {Product[]} */
 export const products = [
@@ -4361,6 +4666,7 @@ export const products = [
     offer: false,
     active: true,
   },
+  ...emallaProducts,
   {
     id: "camiseta-sanitattoo-blanca",
     sku: "SAN-MERCH-CAMISETA-BLANCA",
