@@ -237,40 +237,6 @@ export default function ProductModal({ product, onClose }) {
                 ) : null}
               </div>
               <div className="space-y-4 p-4 sm:p-6">
-                {product.needleRangeLabel || product.configuration ? (
-                  <dl className="grid grid-cols-1 gap-3 rounded-lg border border-brand-border bg-brand-bg/60 p-3 text-sm sm:grid-cols-3">
-                    {product.needleRangeLabel ? (
-                      <div>
-                        <dt className="text-xs font-bold uppercase tracking-wide text-brand-muted">
-                          Gama
-                        </dt>
-                        <dd className="mt-1 font-medium text-brand-black">
-                          {product.needleRangeLabel}
-                        </dd>
-                      </div>
-                    ) : null}
-                    {product.configuration ? (
-                      <div>
-                        <dt className="text-xs font-bold uppercase tracking-wide text-brand-muted">
-                          Configuración
-                        </dt>
-                        <dd className="mt-1 font-medium text-brand-black">
-                          {product.configuration}
-                        </dd>
-                      </div>
-                    ) : null}
-                    {product.unit ? (
-                      <div>
-                        <dt className="text-xs font-bold uppercase tracking-wide text-brand-muted">
-                          Presentación
-                        </dt>
-                        <dd className="mt-1 font-medium text-brand-black">
-                          {product.unit}
-                        </dd>
-                      </div>
-                    ) : null}
-                  </dl>
-                ) : null}
                 {Array.isArray(product.description) ? (
                   <div className="space-y-3 text-sm font-normal leading-relaxed text-brand-black">
                     {product.description.map((paragraph) => (

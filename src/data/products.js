@@ -152,7 +152,6 @@ function createEmallaProduct({
     featured: false,
     offer: false,
     active: true,
-    taxStatus: "unspecified",
   };
 }
 

@@ -3,6 +3,8 @@ import { statSync } from "node:fs";
 import test from "node:test";
 import { getBrandById } from "./brands.js";
 import { products } from "./products.js";
+import { getProductPriceQuote } from "../utils/campaignPricing.js";
+import { getPriceWithVat } from "../utils/formatPrice.js";
 import { prepareOrderLine } from "../utils/orderList.js";
 import { buildOrderMessage } from "../utils/orderMessage.js";
 import { resolveOrderSummary } from "../utils/orderPricing.js";
@@ -86,7 +88,18 @@ test("EMALLA registra las líneas y gamas solicitadas", () => {
 test("EMALLA contiene 42 productos y 79 variantes", () => {
   assert.equal(emalla.length, 42);
   assert.equal(emalla.reduce((sum, product) => sum + product.variants.length, 0), 79);
-  assert.equal(emalla.every((product) => product.taxStatus === "unspecified"), true);
+  assert.equal(
+    emalla.every(
+      (product) =>
+        product.taxStatus == null &&
+        product.priceIncludesVat !== true &&
+        Boolean(product.needleRange) &&
+        Boolean(product.needleRangeLabel) &&
+        Boolean(product.configuration) &&
+        Boolean(product.unit),
+    ),
+    true,
+  );
 
   for (const [group, [productCount, variantCount]] of Object.entries(expectedGroups)) {
     const [line, range] = group.split("|");
@@ -167,6 +180,55 @@ test("ids, slugs y SKU de EMALLA son únicos", () => {
   assert.equal(skus.every((sku) => sku.startsWith("SAN-")), true);
 });
 
+test("EMALLA usa precios base sin IVA, igual que Tsunami y Shapu", () => {
+  const tsunami = products.find((product) => product.id === "aguja-rl-1rl");
+  const shapu = products.find((product) => product.id === "shapu-rl-1rl");
+  const tsunamiQuote = getProductPriceQuote(tsunami, null);
+  const shapuQuote = getProductPriceQuote(shapu, null);
+
+  assert.equal(tsunamiQuote.taxStatus, "excluded");
+  assert.equal(shapuQuote.taxStatus, "excluded");
+  assert.equal(tsunamiQuote.priceIncludesVat, false);
+  assert.equal(shapuQuote.priceIncludesVat, false);
+
+  for (const product of emalla) {
+    const card = getProductPriceQuote(product, null);
+    assert.equal(card.taxStatus, "excluded", product.id);
+    assert.equal(card.priceIncludesVat, false, product.id);
+    assert.equal(card.base, product.price, `${product.id}: base`);
+    assert.equal(card.final, product.price, `${product.id}: final`);
+    assert.equal(card.showFrom, true, `${product.id}: desde`);
+    assert.equal(
+      card.finalWithVat,
+      getPriceWithVat(product.price, { priceIncludesVat: false }),
+      `${product.id}: IVA`,
+    );
+
+    for (const variant of product.variants) {
+      const identity = findVariantIdentity(product, variant.id);
+      const detail = getProductPriceQuote(product, null, { variant: identity });
+      assert.equal(detail.showFrom, false, `${product.id}/${variant.id}: desde`);
+      assert.equal(detail.final, variant.price, `${product.id}/${variant.id}: base`);
+      assert.equal(
+        detail.finalWithVat,
+        getPriceWithVat(variant.price, { priceIncludesVat: false }),
+        `${product.id}/${variant.id}: IVA`,
+      );
+    }
+  }
+
+  const eliot5m = emalla.find((product) => product.id === "emalla-eliot-m-5m");
+  const card5m = getProductPriceQuote(eliot5m, null);
+  const variant5m = getProductPriceQuote(eliot5m, null, {
+    variant: findVariantIdentity(eliot5m, "1005m"),
+  });
+  assert.equal(eliot5m.price, 23.96);
+  assert.equal(card5m.final, 23.96);
+  assert.equal(card5m.finalWithVat, 28.99);
+  assert.equal(variant5m.final, 23.96);
+  assert.equal(variant5m.finalWithVat, 28.99);
+});
+
 test("el pedido exige variante y separa referencias EMALLA", () => {
   const product = emalla.find((item) => item.id === "emalla-eliot-rl-3rl");
   const incomplete = prepareOrderLine(product, null, 1, findVariantIdentity);
@@ -189,9 +251,28 @@ test("el pedido exige variante y separa referencias EMALLA", () => {
     ],
   );
   assert.equal(summary.knownTotalCents, 6300);
-  assert.equal(summary.hasUnspecifiedTax, true);
+  assert.equal(summary.hasUnspecifiedTax, false);
+  assert.equal(summary.lines.every((line) => line.taxStatus === "excluded"), true);
   const message = buildOrderMessage(summary);
-  assert.match(message, /IVA pendiente de confirmar/);
-  assert.match(message, /Subtotal según catálogo: 63,00\s€/);
-  assert.doesNotMatch(message, /\*Precios sin IVA\*/);
+  assert.match(message, /\*Precios sin IVA\*/);
+  assert.match(message, /\*Total sin IVA: 63,00\s€\*/);
+  assert.doesNotMatch(message, /IVA pendiente de confirmar/);
+});
+
+test("añadir una variante EMALLA al pedido conserva referencia, cantidad y base", () => {
+  const product = emalla.find((item) => item.id === "emalla-eliot-m-5m");
+  const prepared = prepareOrderLine(product, "1005m", 3, findVariantIdentity);
+  assert.equal(prepared.ok, true);
+  assert.equal(prepared.line.productId, product.id);
+  assert.equal(prepared.line.variantId, "1005m");
+  assert.equal(prepared.line.quantity, 3);
+
+  const summary = resolveOrderSummary([prepared.line], products, []);
+  assert.equal(summary.lines.length, 1);
+  assert.equal(summary.lines[0].variantLabel, "1005M");
+  assert.equal(summary.lines[0].quantity, 3);
+  assert.equal(summary.lines[0].unitNetCents, 2396);
+  assert.equal(summary.lines[0].subtotalNetCents, 7188);
+  assert.equal(summary.knownTotalCents, 7188);
+  assert.equal(summary.lines[0].taxStatus, "excluded");
 });
